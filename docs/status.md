@@ -1,6 +1,6 @@
 # FDE POC: status
 
-Updated: 2026-11-14 (Anne, POC-11's local half done; the window journalled)
+Updated: 2026-11-16 (Rob, the apps box hardened; /srv/ofs and the snapshot next)
 Kind: prospect
 Repo: `~/jhc/prospects/kessler-poc` · Remote: none yet (John creates it on jhcreative)
 App: `app/` in this repo, local at http://localhost:9219 (API only until POC-06)
@@ -35,6 +35,7 @@ Next, while it waits: POC-15, the simulator.
 - **Intake key (John, 2026-11-14):** the demo uses the existing key in `~/jhc/secrets/anthropic.env`. It's read at
   runtime and never copied into the repo or an image.
 - **The box (ordered 2026-11-16):** `vps-3e8f42b5.vps.ovh.us` (label `jhc-vps-3e8f42b5`; the API takes the ID), 15.204.245.239 and 2604:2dc0:121::1327, VPS-1, Vint Hill US-EAST-VA-2, $5.75/mo with the snapshot option, Ubuntu 24.04 (checked by `ovh-vps.py info`), John's OVH account.
+- **Box prep (2026-11-16, Rob):** rebuilt with John's key (the order didn't install it), `harden-ovh-box.sh` HARDENED, the OVH edge firewall (22/80/443), rDNS to ofs.apps, and the gates: deploy@ ssh and sudo, apt, outbound https, 5432 refused. DNS: `apps` and `ofs.apps` A records, grey cloud. Token: `~/jhc/secrets/ovhcloud/jhc-apps-api.env`, 30 days (to 2026-12-16). Still to do: `/srv/ofs` and its secrets, the edge Caddy, the snapshot.
 - **Deploy:** to `ofs.apps.johnhiemstra.com` on a new JHC apps box (OVH VPS-1, edge mode; VPS-2 out of stock 11-16, US boxes resize up in place), on John's go Monday.
 - **Dry-run report:** Sunday 8 pm.
 - **Delivery:** the app, the private repo with invites, the email with the deck attached. Stretch: the narratives in
@@ -44,7 +45,5 @@ Next, while it waits: POC-15, the simulator.
 
 | Since | Item | Owner | Answer |
 |---|---|---|---|
-| 2026-11-14 | Order the OVH VPS-1 (US; VPS-2 was out of stock 11-16, resize up later) for the JHC apps box and renew the OVH API token (the trial token expired 2026-10-28) | Rob | |
 | 2026-11-14 | Create the repo: `! gh repo create jhcreative/kessler-poc --private --source ~/jhc/prospects/kessler-poc --remote origin --push`; the app instance repo follows the same pattern | Cesar | |
 | 2026-11-14 | the reviewers' GitHub usernames, for the repo invites | Anne | |
-| 2026-11-14 | Cloudflare: `ofs.apps.johnhiemstra.com` (and `apps.`) A records to the new box, grey cloud | Rob | |
