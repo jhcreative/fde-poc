@@ -34,7 +34,7 @@ Next, while it waits: POC-15, the simulator.
 - **Demo logins (John, 2026-11-14):** the passwords are in `~/jhc/secrets/kessler-poc/local-demo-logins.env`.
 - **Intake key (John, 2026-11-14):** the demo uses the existing key in `~/jhc/secrets/anthropic.env`. It's read at
   runtime and never copied into the repo or an image.
-- **Deploy:** to `ofs.apps.johnhiemstra.com` on a new JHC apps box (OVH VPS-2, edge mode), on John's go Monday.
+- **Deploy:** to `ofs.apps.johnhiemstra.com` on a new JHC apps box (OVH VPS-1, edge mode; VPS-2 out of stock 11-16, US boxes resize up in place), on John's go Monday.
 - **Dry-run report:** Sunday 8 pm.
 - **Delivery:** the app, the private repo with invites, the email with the deck attached. Stretch: the narratives in
   an in-app help panel.
@@ -43,7 +43,7 @@ Next, while it waits: POC-15, the simulator.
 
 | Since | Item | Owner | Answer |
 |---|---|---|---|
-| 2026-11-14 | Order the OVH VPS-2 (US) for the JHC apps box and renew the OVH API token (the trial token expired 2026-10-28) | Rob | |
+| 2026-11-14 | Order the OVH VPS-1 (US; VPS-2 was out of stock 11-16, resize up later) for the JHC apps box and renew the OVH API token (the trial token expired 2026-10-28) | Rob | |
 | 2026-11-14 | Create the repo: `! gh repo create jhcreative/kessler-poc --private --source ~/jhc/prospects/kessler-poc --remote origin --push`; the app instance repo follows the same pattern | Cesar | |
 | 2026-11-14 | the reviewers' GitHub usernames, for the repo invites | Anne | |
 | 2026-11-14 | Cloudflare: `ofs.apps.johnhiemstra.com` (and `apps.`) A records to the new box, grey cloud | Rob | |
