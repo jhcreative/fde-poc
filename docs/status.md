@@ -1,13 +1,13 @@
 # FDE POC: status
 
-Updated: 2026-11-17 (Angela, v0.1.1 live; the deck at nine gears)
+Updated: 2026-11-17 (Angela, v0.1.2 live at kfs; Kessler Facility Services)
 Kind: prospect
 Repo: `~/jhc/prospects/kessler-poc` · Remote: `jhcreative/kessler-poc` (private, main; created 2026-11-16)
 App: `app/` in this repo, local at http://localhost:9219 (API only until POC-06)
 
 ## Live
 
-**https://ofs.apps.johnhiemstra.com**, images `a657757` (v0.1.1, `docs/releases/v0.1.1.md`), shipped 2026-11-17 by John (`ship.sh`) on `vps-3e8f42b5` (15.204.245.239). `check-live.py`: 7 of 7. Demo data reseeded after the check (45 jobs, invoices at the new rate; logins kept). Box logins: `~/jhc/secrets/kessler-poc/box-apps-demo-logins.env`; they're on page 9 of the PDF too (John, 2026-11-17: the app comes down within the week).
+**https://kfs.apps.johnhiemstra.com**, images `733887b` (v0.1.2, `docs/releases/v0.1.2.md`), 2026-11-17. The client is Kessler Facility Services. `check-live.py`: 7 of 7. Logins: five `@kfs.com`, one shared password, in `~/jhc/secrets/kessler-poc/box-apps-demo-logins.env` and on page 9 of the PDF (the app comes down within the week, John). ofs.apps no longer answers.
 
 ## Delivery (plan `docs/plans/2026-11-16-final-presentation.md`)
 
@@ -22,7 +22,7 @@ App: `app/` in this repo, local at http://localhost:9219 (API only until POC-06)
 
 ## Rollback
 
-`ship.sh --box deploy@15.204.245.239 --rollback 110bf61`, or the OVH snapshot `92d5186e` (2026-11-17 15:29 UTC, v0.1.0 running): `ovh-vps.py --env ~/jhc/secrets/ovhcloud/jhc-apps-api.env revert vps-3e8f42b5.vps.ovh.us`. Either is John's (OPS-5).
+The OVH snapshot `66cf4cb3` (v0.1.1 on ofs, before the rename): `ovh-vps.py --env ~/jhc/secrets/ovhcloud/jhc-apps-api.env revert vps-3e8f42b5.vps.ovh.us`. John's (OPS-5).
 
 ## Next
 
