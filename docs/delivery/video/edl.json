@@ -11,33 +11,33 @@
   "take": {
     "number": "1046",
     "base": "http://localhost:9219",
-    "recorded": "2026-11-17T02:13:36.985Z"
+    "recorded": "2026-11-17T15:01:32.365Z"
   },
   "sources": {
     "coord": {
       "file": "coord.webm",
-      "in_s": 4.229,
-      "drift_ms": -7
+      "in_s": 4.827,
+      "drift_ms": -2
     },
     "dispatch": {
       "file": "dispatch.webm",
-      "in_s": 3.989,
-      "drift_ms": 33
+      "in_s": 4.547,
+      "drift_ms": 78
     },
     "controller": {
       "file": "controller.webm",
-      "in_s": 3.749,
-      "drift_ms": 73
+      "in_s": 3.987,
+      "drift_ms": 38
     },
     "overview": {
       "file": "overview.webm",
-      "in_s": 3.589,
-      "drift_ms": 33
+      "in_s": 3.627,
+      "drift_ms": 78
     },
     "tech": {
       "file": "tech.webm",
-      "in_s": 3.269,
-      "drift_ms": 33
+      "in_s": 3.347,
+      "drift_ms": 78
     }
   },
   "layout": {
@@ -87,7 +87,7 @@
       "title": "One request, five views",
       "lines": [
         "Kessler Facility Services ops: a proof of concept",
-        "A new request moves from intake to QuickBooks, and every open view updates live."
+        "Watch a new request move from intake to QuickBooks while every open view updates live."
       ],
       "foot": "All data is synthetic. QuickBooks is simulated."
     },
@@ -102,173 +102,173 @@
     }
   },
   "main": {
-    "duration_s": 179.737
+    "duration_s": 179.774
   },
   "segments": [
     {
       "beat": "establish",
       "start": 0,
-      "end": 9.105,
+      "end": 9.106,
       "layout": "grid",
       "view": null,
       "caption": "Five views are open at once: coordinator, dispatch, controller, overview and the tech's phone."
     },
     {
       "beat": "new-request",
-      "start": 9.105,
-      "end": 15.68,
+      "start": 9.106,
+      "end": 15.692,
       "layout": "grid",
       "view": "coord",
       "caption": "Coordinator: a new request arrives, and Claude drafts the job from it."
     },
     {
       "beat": "draft",
-      "start": 15.68,
-      "end": 25.683,
+      "start": 15.692,
+      "end": 25.695,
       "layout": "focus",
       "view": "coord",
       "caption": "The draft is labelled as Claude's. The coordinator checks it against the request as it arrived."
     },
     {
       "beat": "draft-lands",
-      "start": 25.683,
-      "end": 32.685,
+      "start": 25.695,
+      "end": 32.697,
       "layout": "grid",
       "view": "overview",
       "caption": "The new draft is already counted in the overview, under Intake draft."
     },
     {
       "beat": "qualify",
-      "start": 32.685,
-      "end": 40.186,
+      "start": 32.697,
+      "end": 40.202,
       "layout": "grid",
       "view": "coord",
       "caption": "Coordinator: Qualify. The overview moves the job from Intake draft to Qualified."
     },
     {
       "beat": "estimate",
-      "start": 40.186,
-      "end": 47.688,
+      "start": 40.202,
+      "end": 47.706,
       "layout": "focus",
       "view": "coord",
       "caption": "The estimate rises to $49,000, over this client's cap."
     },
     {
       "beat": "rule",
-      "start": 47.688,
-      "end": 55.692,
+      "start": 47.706,
+      "end": 55.716,
       "layout": "focus",
       "view": "coord",
       "caption": "The contract rule holds dispatch until the client's approval is on record."
     },
     {
       "beat": "approval",
-      "start": 55.692,
-      "end": 64.197,
+      "start": 55.716,
+      "end": 64.219,
       "layout": "focus",
       "view": "coord",
       "caption": "Coordinator: request the client's approval, then record it with the client's reference."
     },
     {
       "beat": "to-dispatch",
-      "start": 64.197,
-      "end": 72.198,
+      "start": 64.219,
+      "end": 72.222,
       "layout": "grid",
       "view": "dispatch",
       "caption": "Approved for dispatch. The job lands in Ready on the dispatch screen, with no reload."
     },
     {
       "beat": "recommend",
-      "start": 72.198,
-      "end": 82.2,
+      "start": 72.222,
+      "end": 82.225,
       "layout": "focus",
       "view": "dispatch",
       "caption": "Dispatch: the recommended tech, with the reasons: skill, license, distance and load."
     },
     {
       "beat": "assign",
-      "start": 82.2,
-      "end": 90.703,
+      "start": 82.225,
+      "end": 90.728,
       "layout": "grid",
       "view": "dispatch",
       "caption": "One click assigns Tech 1. The coordinator's record and the tech's phone update at once."
     },
     {
       "beat": "phone-open",
-      "start": 90.703,
-      "end": 97.706,
+      "start": 90.728,
+      "end": 97.732,
       "layout": "grid",
       "view": "tech",
       "caption": "Tech's phone: the job is on the list. The tech opens it."
     },
     {
       "beat": "arrive",
-      "start": 97.706,
-      "end": 105.71,
+      "start": 97.732,
+      "end": 105.736,
       "layout": "grid",
       "view": "tech",
       "caption": "The tech taps Arrive. Coordinator, dispatch and the overview show Onsite."
     },
     {
       "beat": "close",
-      "start": 105.71,
-      "end": 114.214,
+      "start": 105.736,
+      "end": 114.238,
       "layout": "grid",
       "view": "tech",
       "caption": "The site signs off, and the tech closes the job and sends it to billing."
     },
     {
       "beat": "to-billing",
-      "start": 114.214,
-      "end": 122.714,
+      "start": 114.238,
+      "end": 122.747,
       "layout": "grid",
       "view": "controller",
       "caption": "Controller: the job lands in Billing review with its invoice drafted. Every view shows the change."
     },
     {
       "beat": "invoice",
-      "start": 122.714,
-      "end": 132.227,
+      "start": 122.747,
+      "end": 132.26,
       "layout": "focus",
       "view": "controller",
-      "caption": "The drafted invoice passed its check: signed off, approved where the contract asks, within the estimate."
+      "caption": "The drafted invoice passes its check: signed off, approved where the contract asks, within the estimate."
     },
     {
       "beat": "submit",
-      "start": 132.227,
-      "end": 140.73,
+      "start": 132.26,
+      "end": 140.761,
       "layout": "focus",
       "view": "controller",
       "caption": "Controller: Approve and submit. QuickBooks (simulated) returns an invoice number."
     },
     {
       "beat": "aging",
-      "start": 140.73,
-      "end": 149.231,
+      "start": 140.761,
+      "end": 149.265,
       "layout": "grid",
       "view": "controller",
       "caption": "The aging moves: one more invoice under Current. Coordinator, dispatch and the overview show Invoiced."
     },
     {
       "beat": "overview",
-      "start": 149.231,
-      "end": 159.733,
+      "start": 149.265,
+      "end": 159.768,
       "layout": "focus",
       "view": "overview",
       "caption": "Overview: how long each step waits, measured from every job's own history."
     },
     {
       "beat": "overview-filter",
-      "start": 159.733,
-      "end": 168.234,
+      "start": 159.768,
+      "end": 168.272,
       "layout": "focus",
       "view": "overview",
-      "caption": "A filter on Invoiced finds this job among the rest."
+      "caption": "The Invoiced filter finds this job among the rest."
     },
     {
       "beat": "history",
-      "start": 168.234,
-      "end": 179.737,
+      "start": 168.272,
+      "end": 179.774,
       "layout": "focus",
       "view": "coord",
       "caption": "The one record keeps its history: each step, who took it and when."
