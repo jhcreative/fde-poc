@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Kessler Facility Services: Application Surface</title>
+    <title>Kessler Facility Services: Application Surfaces</title>
     <link rel="stylesheet" href="../deck/common.css" />
     <link rel="stylesheet" href="../deck/components.css" />
     <link rel="stylesheet" href="final.css" />
@@ -116,7 +116,7 @@
     </style>
   </head>
   <body>
-    <div class="sheet">
+    <div class="sheet pinned">
       <div class="masthead">
         <svg
           width="46"
@@ -136,457 +136,464 @@
           John&nbsp;Hiemstra&nbsp;Creative<span class="sub">Product Engineering &bull; Digital Solutions Partner</span>
         </div>
       </div>
-      <h1 class="title">Application Surface</h1>
+      <h1 class="title">Application Surfaces</h1>
       <div class="meta">
         Proof of Concept<span class="dot">&bull;</span>Kessler Facility Services<span class="dot">&bull;</span>November 16, 2026
       </div>
-      <p class="dek">
-        Five views work from the one record: <b>1</b> coordinator, <b>2</b> dispatch, <b>3</b> the tech's phone,
-        <b>4</b> controller, and <b>5</b> the overview around them all. Requests come in from the left; invoices go out
-        to client systems and QuickBooks, all outside the app. QuickBooks feeds back in, to collections.
-      </p>
-      <svg class="fig" viewBox="-2 -2 984 504" xmlns="http://www.w3.org/2000/svg" style="width: 9.5in; margin-top: 8px">
-        <defs>
-          <marker
-            id="ar"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto-start-reverse"
-          >
-            <path d="M0,0 L10,5 L0,10 z" fill="#444" />
-          </marker>
-          <marker
-            id="ao"
-            viewBox="0 0 10 10"
-            refX="9"
-            refY="5"
-            markerWidth="7"
-            markerHeight="7"
-            orient="auto-start-reverse"
-          >
-            <path d="M0,0 L10,5 L0,10 z" fill="#D07200" />
-          </marker>
-        </defs>
-        <text class="k" x="0" y="96">INCOMING REQUESTS</text>
-        <rect x="0" y="110" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-        <rect x="0" y="110" width="5" height="60" rx="2" fill="#F7941E" />
-        <text class="h" x="16" y="137.0" style="font-weight: 700; font-size: 14.5px">Target portal</text>
-        <text class="s" x="16" y="154.0" style="font-size: 11px">Their format, their rules.</text>
-        <path
-          d="M170,140 C203.5,140 203.5,190 237,190"
-          fill="none"
-          stroke="#444"
-          stroke-width="1.3"
-          marker-end="url(#ar)"
-        />
-        <rect x="0" y="192" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-        <rect x="0" y="192" width="5" height="60" rx="2" fill="#F7941E" />
-        <text class="h" x="16" y="219.0" style="font-weight: 700; font-size: 14.5px">Emails</text>
-        <text class="s" x="16" y="236.0" style="font-size: 11px">Starbucks stores, other clients.</text>
-        <path
-          d="M170,222 C203.5,222 203.5,220 237,220"
-          fill="none"
-          stroke="#444"
-          stroke-width="1.3"
-          marker-end="url(#ar)"
-        />
-        <rect x="0" y="274" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-        <rect x="0" y="274" width="5" height="60" rx="2" fill="#F7941E" />
-        <text class="h" x="16" y="301.0" style="font-weight: 700; font-size: 14.5px">FacilIT</text>
-        <text class="s" x="16" y="318.0" style="font-size: 11px">Client portal manager.</text>
-        <path
-          d="M170,304 C203.5,304 203.5,250 237,250"
-          fill="none"
-          stroke="#444"
-          stroke-width="1.3"
-          marker-end="url(#ar)"
-        />
-        <g transform="translate(-20,0)">
+
+      <div class="figwrap">
+        <svg class="fig" viewBox="-2 -38 984 520" xmlns="http://www.w3.org/2000/svg" style="width: 9.5in">
+          <defs>
+            <marker
+              id="ar"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#444" />
+            </marker>
+            <marker
+              id="ao"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,0 L10,5 L0,10 z" fill="#D07200" />
+            </marker>
+          </defs>
+          <text class="k" x="0" y="96">INCOMING REQUESTS</text>
+          <rect x="0" y="110" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+          <rect x="0" y="110" width="5" height="60" rx="2" fill="#F7941E" />
+          <text class="h" x="16" y="137.0" style="font-weight: 700; font-size: 14.5px">Target portal</text>
+          <text class="s" x="16" y="154.0" style="font-size: 11px">Their format, their rules.</text>
           <path
-            d="M259.5,141 a115.5,10 0 0 1 231,0 V299 a115.5,10 0 0 1 -231,0 Z"
-            fill="#fdf1e1"
-            stroke="#F7941E"
-            stroke-width="1.8"
-          />
-          <path d="M259.5,141 a115.5,10 0 0 0 231,0" fill="none" stroke="#F7941E" stroke-width="1.8" />
-          <text class="h" x="360" y="188" text-anchor="middle" style="font-weight: 700; font-size: 15px">
-            Job records
-          </text>
-          <text class="s" x="360" y="214.0" text-anchor="middle" style="font-size: 11px">One record per request.</text>
-          <text class="s" x="360" y="228.5" text-anchor="middle" style="font-size: 11px">
-            Contract guardrails added.
-          </text>
-          <text class="s" x="360" y="243.0" text-anchor="middle" style="font-size: 11px">
-            Structured data for analysis.
-          </text>
-          <text class="s" x="360" y="257.5" text-anchor="middle" style="font-size: 11px">Maintains record state</text>
-          <text class="s" x="360" y="272.0" text-anchor="middle" style="font-size: 11px">
-            and makes visible for humans.
-          </text>
-          <rect x="270" y="6" width="175" height="44" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="270" y="6" width="5" height="44" rx="2" fill="#F7941E" />
-          <text class="h" x="286" y="25.0" style="font-weight: 700; font-size: 14.5px">Additional approvals</text>
-          <text class="s" x="286" y="42.0" style="font-size: 11px">Client sign-off, over a cap.</text>
-          <path d="M300,133 V52" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path d="M410,50 V130" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path
-            d="M410,132 V168 H488"
+            d="M170,140 C203.5,140 203.5,190 237,190"
             fill="none"
             stroke="#444"
             stroke-width="1.3"
-            stroke-dasharray="5 4"
             marker-end="url(#ar)"
           />
+          <rect x="0" y="192" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+          <rect x="0" y="192" width="5" height="60" rx="2" fill="#F7941E" />
+          <text class="h" x="16" y="219.0" style="font-weight: 700; font-size: 14.5px">Emails</text>
+          <text class="s" x="16" y="236.0" style="font-size: 11px">Starbucks stores, other clients.</text>
           <path
-            d="M458,134 V162 M458,174 V262 H488"
+            d="M170,222 C203.5,222 203.5,220 237,220"
             fill="none"
             stroke="#444"
             stroke-width="1.3"
-            stroke-dasharray="5 4"
             marker-end="url(#ar)"
           />
-          <path d="M458,202 H300 V133" fill="none" stroke="#444" stroke-width="1.3" stroke-dasharray="5 4" />
+          <rect x="0" y="274" width="170" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+          <rect x="0" y="274" width="5" height="60" rx="2" fill="#F7941E" />
+          <text class="h" x="16" y="301.0" style="font-weight: 700; font-size: 14.5px">FacilIT</text>
+          <text class="s" x="16" y="318.0" style="font-size: 11px">Client portal manager.</text>
           <path
-            d="M295,384 a80.0,6 0 0 1 160,0 V426 a80.0,6 0 0 1 -160,0 Z"
-            fill="#faf8f4"
-            stroke="#9a968f"
+            d="M170,304 C203.5,304 203.5,250 237,250"
+            fill="none"
+            stroke="#444"
+            stroke-width="1.3"
+            marker-end="url(#ar)"
+          />
+          <g transform="translate(-20,0)">
+            <path
+              d="M259.5,141 a115.5,10 0 0 1 231,0 V299 a115.5,10 0 0 1 -231,0 Z"
+              fill="#fdf1e1"
+              stroke="#F7941E"
+              stroke-width="1.8"
+            />
+            <path d="M259.5,141 a115.5,10 0 0 0 231,0" fill="none" stroke="#F7941E" stroke-width="1.8" />
+            <text class="h" x="360" y="188" text-anchor="middle" style="font-weight: 700; font-size: 15px">
+              Job records
+            </text>
+            <text class="s" x="360" y="214.0" text-anchor="middle" style="font-size: 11px">
+              One record per request.
+            </text>
+            <text class="s" x="360" y="228.5" text-anchor="middle" style="font-size: 11px">
+              Contract guardrails added.
+            </text>
+            <text class="s" x="360" y="243.0" text-anchor="middle" style="font-size: 11px">
+              Structured data for analysis.
+            </text>
+            <text class="s" x="360" y="257.5" text-anchor="middle" style="font-size: 11px">Maintains record state</text>
+            <text class="s" x="360" y="272.0" text-anchor="middle" style="font-size: 11px">
+              and makes visible for humans.
+            </text>
+            <rect x="270" y="-24" width="175" height="44" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="270" y="-24" width="5" height="44" rx="2" fill="#F7941E" />
+            <text class="h" x="286" y="-5.0" style="font-weight: 700; font-size: 14.5px">Additional approvals</text>
+            <text class="s" x="286" y="12.0" style="font-size: 11px">Client sign-off, over a cap.</text>
+            <path d="M300,133 V22" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path d="M410,20 V130" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path
+              d="M410,132 V168 H488"
+              fill="none"
+              stroke="#444"
+              stroke-width="1.3"
+              stroke-dasharray="5 4"
+              marker-end="url(#ar)"
+            />
+            <path
+              d="M458,134 V162 M458,174 V262 H488"
+              fill="none"
+              stroke="#444"
+              stroke-width="1.3"
+              stroke-dasharray="5 4"
+              marker-end="url(#ar)"
+            />
+            <path d="M458,202 H300 V133" fill="none" stroke="#444" stroke-width="1.3" stroke-dasharray="5 4" />
+            <path
+              d="M295,414 a80.0,6 0 0 1 160,0 V456 a80.0,6 0 0 1 -160,0 Z"
+              fill="#faf8f4"
+              stroke="#9a968f"
+              stroke-width="1.2"
+            />
+            <path d="M295,414 a80.0,6 0 0 0 160,0" fill="none" stroke="#9a968f" stroke-width="1.2" />
+            <text class="h" x="309" y="435">Contracts</text>
+            <text class="e" x="309" y="450">Maintained elsewhere, for now.</text>
+            <path d="M375,408 V312" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <text class="e" x="390" y="340">Checked before</text>
+            <text class="e" x="390" y="354">work assigned.</text>
+            <path d="M490,168 H525 V140 H578" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <rect x="580" y="110" width="160" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="580" y="110" width="5" height="60" rx="2" fill="#F7941E" />
+            <text class="h" x="596" y="137.0" style="font-weight: 700; font-size: 14.5px">Dispatch</text>
+            <text class="s" x="596" y="154.0" style="font-size: 11px">People, parts, routes.</text>
+            <path d="M740,140 H788" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <rect x="790" y="110" width="160" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="790" y="110" width="5" height="60" rx="2" fill="#F7941E" />
+            <text class="h" x="806" y="137.0" style="font-weight: 700; font-size: 14.5px">Onsite</text>
+            <text class="s" x="806" y="154.0" style="font-size: 11px">Tech analysis, repair.</text>
+            <path d="M870,110 V88 H458 V132" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path d="M870,103 V96" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path d="M775,88 H765" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path d="M565,88 H555" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <path d="M660,110 V99 V88" fill="none" stroke="#444" stroke-width="1.3" marker-mid="url(#ar)" />
+            <text class="e" x="765" y="101" text-anchor="middle">Updates the record.</text>
+            <path d="M490,262 H538" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <text
+              class="e"
+              x="494"
+              y="239"
+              style="font-size: 10px; paint-order: stroke; stroke: #fff; stroke-width: 3px"
+            >
+              On
+              <tspan style="font-weight: 700; font-style: normal; fill: #1c1b19">Close</tspan>
+              .
+            </text>
+            <rect x="540" y="220" width="140" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="540" y="220" width="5" height="84" rx="2" fill="#F7941E" />
+            <text class="h" x="556" y="252.0" style="font-weight: 700; font-size: 14.5px">Billing</text>
+            <text class="s" x="556" y="269.0" style="font-size: 11px">Accepted work</text>
+            <text class="s" x="556" y="283.0" style="font-size: 11px">pre-matched to client.</text>
+            <path d="M680,262 H698" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <rect x="708" y="212" width="145" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+            <rect x="704" y="216" width="145" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+            <rect x="700" y="220" width="145" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="700" y="220" width="5" height="84" rx="2" fill="#F7941E" />
+            <text class="h" x="716" y="252.0" style="font-weight: 700; font-size: 14.5px">Invoicing</text>
+            <text class="s" x="716" y="269.0" style="font-size: 11px">Multiple client formats,</text>
+            <text class="s" x="716" y="283.0" style="font-size: 11px">from the contract.</text>
+            <path d="M455,435 H706 V306" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+            <text class="e" x="490" y="428">Client specific invoice templating.</text>
+            <rect x="873" y="212" width="100" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+            <rect x="869" y="216" width="100" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+            <rect x="865" y="220" width="100" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+            <rect x="865" y="220" width="5" height="84" rx="2" fill="#F7941E" />
+            <text class="h" x="881" y="259.0" style="font-weight: 700; font-size: 14.5px">Collections</text>
+            <text class="s" x="881" y="276.0" style="font-size: 11px">Normal aging.</text>
+            <rect x="385" y="302" width="84.7" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="395" cy="309" r="2.8" fill="#1c1b19" />
+            <path d="M390,318.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="404" y="316" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Coordinator</text>
+            <rect x="318" y="17" width="56.2" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="328" cy="24" r="2.8" fill="#1c1b19" />
+            <path d="M323,33.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="337" y="31" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Client</text>
+            <rect x="650" y="160" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="660" cy="167" r="2.8" fill="#1c1b19" />
+            <path d="M655,176.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="669" y="174" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Dispatcher</text>
+            <rect x="880" y="160" width="44.8" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="890" cy="167" r="2.8" fill="#1c1b19" />
+            <path d="M885,176.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="899" y="174" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Tech</text>
+            <rect x="555" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="565" cy="303" r="2.8" fill="#1c1b19" />
+            <path d="M560,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="574" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
+            <rect x="752" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="762" cy="303" r="2.8" fill="#1c1b19" />
+            <path d="M757,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="771" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
+            <rect x="872" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
+            <circle cx="882" cy="303" r="2.8" fill="#1c1b19" />
+            <path d="M877,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
+            <text x="891" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
+          </g>
+          <text class="k" x="692" y="450" text-anchor="end">OUTGOING</text>
+          <rect x="708" y="408" width="130" height="56" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+          <rect x="704" y="412" width="130" height="56" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
+          <rect x="700" y="416" width="130" height="56" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+          <rect x="700" y="416" width="5" height="56" rx="2" fill="#F7941E" />
+          <text class="h" x="716" y="441.0" style="font-weight: 700; font-size: 14.5px">Client systems</text>
+          <text class="s" x="716" y="458.0" style="font-size: 11px">Their invoice formats.</text>
+          <rect x="850" y="416" width="110" height="56" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
+          <rect x="850" y="416" width="5" height="56" rx="2" fill="#F7941E" />
+          <text class="h" x="866" y="441.0" style="font-weight: 700; font-size: 14.5px">QuickBooks</text>
+          <text class="s" x="866" y="458.0" style="font-size: 11px">Ledger, aging.</text>
+          <path d="M818,304 V380" fill="none" stroke="#444" stroke-width="1.3" />
+          <path d="M818,380 H765 V414" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+          <path d="M818,380 H880 V414" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+          <path d="M960,444 H972 V262 H948" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
+          <rect
+            x="180"
+            y="58"
+            width="788"
+            height="318"
+            fill="none"
+            stroke="#1c1b19"
+            stroke-width="2"
+            stroke-dasharray="7 4"
+          />
+          <rect
+            x="194"
+            y="76"
+            width="316"
+            height="280"
+            fill="#f7ecdc"
+            fill-opacity="0.88"
+            stroke="#8a857c"
             stroke-width="1.2"
           />
-          <path d="M295,384 a80.0,6 0 0 0 160,0" fill="none" stroke="#9a968f" stroke-width="1.2" />
-          <text class="h" x="309" y="405">Contracts</text>
-          <text class="e" x="309" y="420">Maintained elsewhere, for now.</text>
-          <path d="M375,378 V312" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <text class="e" x="390" y="340">Checked before</text>
-          <text class="e" x="390" y="354">work assigned.</text>
-          <path d="M490,168 H525 V140 H578" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <rect x="580" y="110" width="160" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="580" y="110" width="5" height="60" rx="2" fill="#F7941E" />
-          <text class="h" x="596" y="137.0" style="font-weight: 700; font-size: 14.5px">Dispatch</text>
-          <text class="s" x="596" y="154.0" style="font-size: 11px">People, parts, routes.</text>
-          <path d="M740,140 H788" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <rect x="790" y="110" width="160" height="60" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="790" y="110" width="5" height="60" rx="2" fill="#F7941E" />
-          <text class="h" x="806" y="137.0" style="font-weight: 700; font-size: 14.5px">Onsite</text>
-          <text class="s" x="806" y="154.0" style="font-size: 11px">Tech analysis, repair.</text>
-          <path d="M870,110 V88 H458 V132" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path d="M870,103 V96" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path d="M775,88 H765" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path d="M565,88 H555" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <path d="M660,110 V99 V88" fill="none" stroke="#444" stroke-width="1.3" marker-mid="url(#ar)" />
-          <text class="e" x="765" y="101" text-anchor="middle">Updates the record.</text>
-          <path d="M490,262 H538" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <text class="e" x="494" y="239" style="font-size: 10px; paint-order: stroke; stroke: #fff; stroke-width: 3px">
-            On
-            <tspan style="font-weight: 700; font-style: normal; fill: #1c1b19">Close</tspan>
-            .
+          <rect
+            x="510"
+            y="76"
+            width="235"
+            height="120"
+            fill="#eceae4"
+            fill-opacity="0.88"
+            stroke="#8a857c"
+            stroke-width="1.2"
+          />
+          <rect
+            x="745"
+            y="76"
+            width="207"
+            height="120"
+            fill="#f3eee6"
+            fill-opacity="0.88"
+            stroke="#8a857c"
+            stroke-width="1.2"
+          />
+          <rect
+            x="510"
+            y="196"
+            width="442"
+            height="160"
+            fill="#f1e6d4"
+            fill-opacity="0.88"
+            stroke="#8a857c"
+            stroke-width="1.2"
+          />
+          <g transform="translate(204,165)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="214" cy="155" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="214" y="158.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">1</text>
+          <g transform="translate(204,221)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="214" cy="211" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="214" y="214.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">2</text>
+          <g transform="translate(204,277)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="214" cy="267" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="214" y="270.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">3</text>
+          <g transform="translate(355,346)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="365" cy="336" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="365" y="339.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">4</text>
+          <g transform="translate(552,176)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="562" cy="166" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="562" y="169.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">5</text>
+          <g transform="translate(505,88)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="515" cy="78" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="515" y="81.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">6</text>
+          <g transform="translate(489,262)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="499" cy="252" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="499" y="255.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">7</text>
+          <g transform="translate(765,398)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="755" cy="388" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="755" y="391.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">8</text>
+          <g transform="translate(880,398)" fill="#1c1b19">
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
+            <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
+            <circle r="7.5" />
+            <circle r="2.85" fill="#fff" />
+          </g>
+          <circle cx="870" cy="388" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
+          <text x="870" y="391.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">9</text>
+          <rect
+            x="280.2"
+            y="201"
+            width="137.60000000000002"
+            height="30"
+            rx="6"
+            fill="#fff"
+            stroke="#1c1b19"
+            stroke-width="1.6"
+          />
+          <text
+            x="349"
+            y="221.5"
+            text-anchor="middle"
+            style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
+          >
+            1 Coordinator
           </text>
-          <rect x="540" y="220" width="140" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="540" y="220" width="5" height="84" rx="2" fill="#F7941E" />
-          <text class="h" x="556" y="252.0" style="font-weight: 700; font-size: 14.5px">Billing</text>
-          <text class="s" x="556" y="269.0" style="font-size: 11px">Accepted work</text>
-          <text class="s" x="556" y="283.0" style="font-size: 11px">pre-matched to client.</text>
-          <path d="M680,262 H698" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <rect x="708" y="212" width="145" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-          <rect x="704" y="216" width="145" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-          <rect x="700" y="220" width="145" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="700" y="220" width="5" height="84" rx="2" fill="#F7941E" />
-          <text class="h" x="716" y="252.0" style="font-weight: 700; font-size: 14.5px">Invoicing</text>
-          <text class="s" x="716" y="269.0" style="font-size: 11px">Multiple client formats,</text>
-          <text class="s" x="716" y="283.0" style="font-size: 11px">from the contract.</text>
-          <path d="M455,405 H706 V306" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-          <text class="e" x="490" y="398">Client specific invoice templating.</text>
-          <rect x="873" y="212" width="100" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-          <rect x="869" y="216" width="100" height="84" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-          <rect x="865" y="220" width="100" height="84" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-          <rect x="865" y="220" width="5" height="84" rx="2" fill="#F7941E" />
-          <text class="h" x="881" y="259.0" style="font-weight: 700; font-size: 14.5px">Collections</text>
-          <text class="s" x="881" y="276.0" style="font-size: 11px">Normal aging.</text>
-          <rect x="385" y="302" width="84.7" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="395" cy="309" r="2.8" fill="#1c1b19" />
-          <path d="M390,318.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="404" y="316" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Coordinator</text>
-          <rect x="318" y="47" width="56.2" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="328" cy="54" r="2.8" fill="#1c1b19" />
-          <path d="M323,63.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="337" y="61" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Client</text>
-          <rect x="650" y="160" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="660" cy="167" r="2.8" fill="#1c1b19" />
-          <path d="M655,176.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="669" y="174" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Dispatcher</text>
-          <rect x="880" y="160" width="44.8" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="890" cy="167" r="2.8" fill="#1c1b19" />
-          <path d="M885,176.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="899" y="174" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Tech</text>
-          <rect x="555" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="565" cy="303" r="2.8" fill="#1c1b19" />
-          <path d="M560,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="574" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
-          <rect x="752" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="762" cy="303" r="2.8" fill="#1c1b19" />
-          <path d="M757,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="771" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
-          <rect x="872" y="296" width="79.0" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
-          <circle cx="882" cy="303" r="2.8" fill="#1c1b19" />
-          <path d="M877,312.5 a5,5.5 0 0 1 10,0 Z" fill="#1c1b19" />
-          <text x="891" y="310" style="font-size: 10px; font-weight: 600; fill: #1c1b19">Controller</text>
-        </g>
-        <text class="k" x="692" y="420" text-anchor="end">OUTGOING</text>
-        <rect x="708" y="378" width="130" height="56" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-        <rect x="704" y="382" width="130" height="56" rx="6" fill="#fff" stroke="#cfc9bf" stroke-width="1.1" />
-        <rect x="700" y="386" width="130" height="56" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-        <rect x="700" y="386" width="5" height="56" rx="2" fill="#F7941E" />
-        <text class="h" x="716" y="411.0" style="font-weight: 700; font-size: 14.5px">Client systems</text>
-        <text class="s" x="716" y="428.0" style="font-size: 11px">Their invoice formats.</text>
-        <rect x="850" y="386" width="110" height="56" rx="6" fill="#fff" stroke="#9a968f" stroke-width="1.3" />
-        <rect x="850" y="386" width="5" height="56" rx="2" fill="#F7941E" />
-        <text class="h" x="866" y="411.0" style="font-weight: 700; font-size: 14.5px">QuickBooks</text>
-        <text class="s" x="866" y="428.0" style="font-size: 11px">Ledger, aging.</text>
-        <path d="M818,304 V350" fill="none" stroke="#444" stroke-width="1.3" />
-        <path d="M818,350 H765 V384" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-        <path d="M818,350 H880 V384" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-        <path d="M960,414 H972 V262 H948" fill="none" stroke="#444" stroke-width="1.3" marker-end="url(#ar)" />
-        <rect
-          x="180"
-          y="68"
-          width="778"
-          height="296"
-          fill="none"
-          stroke="#1c1b19"
-          stroke-width="2"
-          stroke-dasharray="7 4"
-        />
-        <rect
-          x="188"
-          y="76"
-          width="322"
-          height="280"
-          fill="#f7ecdc"
-          fill-opacity="0.88"
-          stroke="#1c1b19"
-          stroke-width="2"
-        />
-        <rect
-          x="510"
-          y="76"
-          width="235"
-          height="120"
-          fill="#eceae4"
-          fill-opacity="0.88"
-          stroke="#1c1b19"
-          stroke-width="2"
-        />
-        <rect
-          x="745"
-          y="76"
-          width="207"
-          height="120"
-          fill="#f3eee6"
-          fill-opacity="0.88"
-          stroke="#1c1b19"
-          stroke-width="2"
-        />
-        <rect
-          x="510"
-          y="196"
-          width="442"
-          height="160"
-          fill="#f1e6d4"
-          fill-opacity="0.88"
-          stroke="#1c1b19"
-          stroke-width="2"
-        />
-        <g transform="translate(204,165)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="214" cy="155" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="214" y="158.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">1</text>
-        <g transform="translate(204,221)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="214" cy="211" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="214" y="214.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">2</text>
-        <g transform="translate(204,277)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="214" cy="267" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="214" y="270.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">3</text>
-        <g transform="translate(355,346)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="365" cy="336" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="365" y="339.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">4</text>
-        <g transform="translate(552,176)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="562" cy="166" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="562" y="169.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">5</text>
-        <g transform="translate(505,88)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="515" cy="78" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="515" y="81.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">6</text>
-        <g transform="translate(489,262)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="499" cy="252" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="499" y="255.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">7</text>
-        <g transform="translate(765,368)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="755" cy="358" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="755" y="361.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">8</text>
-        <g transform="translate(880,368)" fill="#1c1b19">
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(0)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(45)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(90)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(135)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(180)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(225)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(270)" />
-          <rect x="-2.3" y="-10.7" width="4.6" height="4.6" rx="0.8" transform="rotate(315)" />
-          <circle r="7.5" />
-          <circle r="2.85" fill="#fff" />
-        </g>
-        <circle cx="870" cy="358" r="7.2" fill="#D07200" stroke="#fff" stroke-width="1.4" />
-        <text x="870" y="361.6" text-anchor="middle" style="font-size: 10px; font-weight: 700; fill: #fff">9</text>
-        <rect
-          x="280.2"
-          y="201"
-          width="137.60000000000002"
-          height="30"
-          rx="6"
-          fill="#fff"
-          stroke="#1c1b19"
-          stroke-width="1.6"
-        />
-        <text
-          x="349"
-          y="221.5"
-          text-anchor="middle"
-          style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
-        >
-          1 Coordinator
-        </text>
-        <rect x="570.8" y="119" width="112.4" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
-        <text
-          x="627"
-          y="139.5"
-          text-anchor="middle"
-          style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
-        >
-          2 Dispatch
-        </text>
-        <rect
-          x="772.6"
-          y="117"
-          width="78.80000000000001"
-          height="30"
-          rx="6"
-          fill="#fff"
-          stroke="#1c1b19"
-          stroke-width="1.6"
-        />
-        <text
-          x="812"
-          y="137.5"
-          text-anchor="middle"
-          style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
-        >
-          3 Tech
-        </text>
-        <rect x="666.4" y="261" width="129.2" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
-        <text
-          x="731"
-          y="281.5"
-          text-anchor="middle"
-          style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
-        >
-          4 Controller
-        </text>
-        <rect x="811.8" y="53" width="112.4" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
-        <text
-          x="868"
-          y="73.5"
-          text-anchor="middle"
-          style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
-        >
-          5 Overview
-        </text>
+          <rect x="570.8" y="119" width="112.4" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
+          <text
+            x="627"
+            y="139.5"
+            text-anchor="middle"
+            style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
+          >
+            2 Dispatch
+          </text>
+          <rect
+            x="772.6"
+            y="117"
+            width="78.80000000000001"
+            height="30"
+            rx="6"
+            fill="#fff"
+            stroke="#1c1b19"
+            stroke-width="1.6"
+          />
+          <text
+            x="812"
+            y="137.5"
+            text-anchor="middle"
+            style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
+          >
+            3 Tech
+          </text>
+          <rect x="666.4" y="261" width="129.2" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
+          <text
+            x="731"
+            y="281.5"
+            text-anchor="middle"
+            style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
+          >
+            4 Controller
+          </text>
+          <rect x="821.8" y="41" width="112.4" height="30" rx="6" fill="#fff" stroke="#1c1b19" stroke-width="1.6" />
+          <text
+            x="878"
+            y="61.5"
+            text-anchor="middle"
+            style="font-size: 16px; font-weight: 700; fill: #1c1b19; white-space: pre"
+          >
+            5 Overview
+          </text>
+        </svg>
+      </div>
+      <svg class="fig key" viewBox="-2 452 984 52" xmlns="http://www.w3.org/2000/svg" style="width: 9.5in">
         <rect x="47.0" y="468" width="26" height="16" fill="#f7ecdc" stroke="#1c1b19" stroke-width="1.6" />
         <text class="e" x="60.0" y="498" text-anchor="middle">View in the application.</text>
         <rect x="206.5" y="466" width="44.8" height="20" rx="4" fill="#eadbc4" stroke="#1c1b19" stroke-width="1.1" />
