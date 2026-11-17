@@ -59,7 +59,5 @@ Next, while it waits: POC-15, the simulator.
 |---|---|---|---|
 | 2026-11-14 | the reviewers' GitHub usernames, for the repo invites | Anne | |
 | 2026-11-16 | Tag v0.1.0 at `110bf61` (`git tag v0.1.0 110bf61 && git push origin v0.1.0`), or leave it untagged for a POC | Cesar | |
-| 2026-11-16 | Your click-through of the five views on the live site; say if you want the demo data reseeded (request 1046 is the live check's) | Angela | |
-| 2026-11-17 | Read the nine-page PDF; edit the text pages by hand if you like | Angela | |
-| 2026-11-17 | Upload the demo video to YouTube, **unlisted**, and send the link | Henry | |
+| 2026-11-17 | Re-upload the video with the clean open card (no "the reviewers"): `docs/delivery/video/kfs-poc-demo.mp4`, or keep the current upload | Henry | |
 | 2026-11-17 | The email's address: "the reviewers" (recommended) or "Dana" in the role play; keep or flatten its two point labels | Lisa | |
