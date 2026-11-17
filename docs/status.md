@@ -2,7 +2,7 @@
 
 Updated: 2026-11-17 (Angela, v0.1.4 live at kfs: the login title without "ops")
 Kind: prospect
-Repo: `~/jhc/prospects/kessler-poc` · Remote: `jhcreative/kessler-poc` (private, main; created 2026-11-16)
+Repo: `~/jhc/prospects/kessler-poc` · Remote: `jhcreative/kessler-poc` (private, main; created 2026-11-16 as kessler-poc, renamed 2026-11-17; GitHub redirects the old name). Start a reader at `README.md`; the latest session: `docs/carry-forward/2026-11-17-1530-kessler-final-round.md`
 App: `app/` in this repo, local at http://localhost:9219 (API only until POC-06)
 
 ## Live

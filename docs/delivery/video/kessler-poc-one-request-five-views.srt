@@ -1,7 +1,8 @@
 1
 00:00:00,000 --> 00:00:08,000
-One request, five views
+Single Source of Truth for Everyone
 All data is synthetic. QuickBooks is simulated.
+kfs.apps.johnhiemstra.com
 
 2
 00:00:08,000 --> 00:00:17,106
@@ -89,5 +90,5 @@ The one record keeps its history: each step, who took it and when.
 
 23
 00:03:07,774 --> 00:03:15,774
-One record, every view, live
-Clients, sites, people and costs are synthetic. QuickBooks is simulated. Claude drafted the request live.
+Single Source of Truth for Everyone
+kfs.apps.johnhiemstra.com
