@@ -347,7 +347,7 @@ def gear(cx, cy, r=7.5):
 
 
 # ---- the pages ----
-META = ('Proof of Concept<span class="dot">&bull;</span>Kessler Facility Services'
+META = ('Proof of Concept<span class="dot">&bull;</span><b>Kessler Facility Services</b>'
         '<span class="dot">&bull;</span>November 16, 2026')
 LOGO = MASTHEAD[MASTHEAD.index('xlink:href="data:'):].split('"')[1]
 HEAD = MASTHEAD.replace(LOGO, "jhc-logo.png")
