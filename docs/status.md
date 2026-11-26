@@ -2,7 +2,7 @@
 
 Updated: 2026-11-25 (Angela: the public copy)
 Kind: proof of work (a role-play FDE exercise, synthetic data, three business days)
-Repo: `~/jhc/curation/fde-poc` · Remote: `jhcreative/fde-poc` (public, once John creates it). The story: https://johnhiemstra.com/work/fde-poc
+Repo: `~/jhc/curation/fde-poc` · Remote: `jhcreative/fde-poc` (private; created by John 2026-11-26, public when W2 and W2a land). The story: https://johnhiemstra.com/work/fde-poc
 
 ## Live
 
