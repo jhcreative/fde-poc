@@ -8,7 +8,7 @@
 3. exec@ signs in; the cookie is HttpOnly, and Secure on https.
 4. R1: a WebSocket opens through the URL (on the box: the edge Caddy, the site's Caddy, the backend) and says hello.
    Then the coordinator sends in a new request over HTTP, and the exec's socket hears it within 10 s, drafted by
-   Claude (the guest-facing path: a rules draft here means the key, the cap or the call is wrong).
+   Claude (the guest-facing path). A rules draft fails the check unless a cap was reached, which is by design.
 5. Guest sign-in is on, and a guest signs in as the coordinator with one click (the public proof, 2026-11-25).
 
 Step 4 creates one draft job, labelled the simulator, as the demo's New request does. Prints PASS or FAIL per check;
@@ -91,9 +91,14 @@ async def main() -> int:
             coord.call("POST", "/api/auth/login", {"email": "coord@kfs.com", "password": logins["coord@kfs.com"]})
             started = time.monotonic()
             status, _, body = coord.call("POST", "/api/intake/simulate")
-            job = json.loads(body)["job"] if status == 200 else {}
+            result = json.loads(body) if status == 200 else {}
+            job = result.get("job", {})
             number = job.get("number")
-            check(job.get("drafted_by") == "claude", f"the new request was drafted by {job.get('drafted_by')}")
+            reason = next((e["payload"].get("fallback_reason") for e in result.get("events", [])), None)
+            capped = reason is not None and "used up" in reason or "daily cap" in (reason or "")
+            # A reached cap is the demo working as designed; no key or a failed call is a broken deploy (W2 review, 3).
+            check(job.get("drafted_by") == "claude" or capped,
+                  f"the new request was drafted by {job.get('drafted_by')}" + (f" ({reason})" if reason else ""))
             heard = None
             while time.monotonic() - started < 10:
                 msg = json.loads(await asyncio.wait_for(ws.recv(), 10))

@@ -158,8 +158,10 @@ async def overview(caller: Caller = CURRENT, session: AsyncSession = SESSION) ->
 
 
 intake_router = APIRouter(prefix="/api/intake", tags=["intake"])
-SIMULATE_EVERY = 3.0  # seconds
-_last_request: dict[uuid.UUID, float] = {}
+SIMULATE_EVERY = 3.0  # seconds, per person and address
+SIMULATE_GLOBAL = (40, 60.0)  # new requests a minute across every visitor: guests share the logins
+_last_request: dict[tuple[uuid.UUID, str], float] = {}
+_recent: list[float] = []
 
 
 @intake_router.post("/simulate", response_model=schemas.CommandResult, responses=_REFUSALS)
@@ -171,11 +173,21 @@ async def simulate_request(
     check_origin(request)
     if caller.role not in (Role.COORDINATOR, Role.EXEC):
         raise HTTPException(403, "Only the coordinator's view and the demo controls send in a request")
-    # One new request every few seconds per person (cold review, finding 15): a public demo login can't flood the board.
+    # One new request every few seconds per person and address (cold review, finding 15), so one visitor can't flood
+    # the board, and guests sharing a login don't lock each other out (W2 review, finding 1); plus a global ceiling.
     now = time.monotonic()
-    if now - _last_request.get(caller.person.id, -SIMULATE_EVERY) < SIMULATE_EVERY:
+    address = intake.bucket(request.client.host if request.client else "unknown")
+    key = (caller.person.id, address)
+    if now - _last_request.get(key, -SIMULATE_EVERY) < SIMULATE_EVERY:
         raise HTTPException(429, "One new request every few seconds")
-    _last_request[caller.person.id] = now
+    limit, window = SIMULATE_GLOBAL
+    _recent[:] = [t for t in _recent if now - t < window]
+    if len(_recent) >= limit:
+        raise HTTPException(429, "The demo is busy; try again in a minute")
+    _recent.append(now)
+    _last_request[key] = now
+    if len(_last_request) > 10_000:  # bounded memory
+        _last_request.clear()
     rng = random.Random()  # noqa: S311 (synthetic demo data, not security)
     rows = (
         await session.execute(
@@ -198,7 +210,6 @@ async def simulate_request(
         rng,
         sources.SiteRef(client.name, client.channel, prefix, site.store_number, site.city, site.state, site.contact),
     )
-    address = request.client.host if request.client else "unknown"
     # Seconds with Claude: drafted before the lock, so no write waits on it.
     drafted = await intake.draft(session, src.text, address=address)
     async with WRITE_LOCK:

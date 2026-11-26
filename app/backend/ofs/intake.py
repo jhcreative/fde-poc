@@ -16,6 +16,7 @@ and alert John sets on the account. Guests share the demo logins, so there is al
 
 from __future__ import annotations
 
+import ipaddress
 import os
 import re
 import statistics
@@ -94,19 +95,35 @@ class _Budget:
 
 budget = _Budget(limit=int(os.environ.get("OFS_CLAUDE_DAILY_LIMIT", "300")))
 PER_ADDRESS_HOUR = int(os.environ.get("OFS_CLAUDE_PER_ADDRESS_HOUR", "20"))
+GLOBAL_HOUR = int(os.environ.get("OFS_CLAUDE_GLOBAL_HOUR", "40"))  # so one burst can't spend the whole day's cap
 _by_address: dict[str, deque[float]] = {}
+
+
+def bucket(address: str) -> str:
+    """The unit a cap counts: an IPv4 address, or an IPv6 /64, since one visitor holds a whole /64 (W2 review, 2)."""
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    return str(ipaddress.ip_network(f"{ip}/64", strict=False)) if ip.version == 6 else str(ip)
 
 
 def address_allows(address: str, limit: int | None = None) -> bool:
     """One more Claude draft for this visitor address this hour? Counts the draft when it says yes."""
     limit = PER_ADDRESS_HOUR if limit is None else limit
     now = time.monotonic()
-    q = _by_address.setdefault(address, deque())
+    every = _by_address.setdefault("*", deque())
+    while every and now - every[0] > 3600:
+        every.popleft()
+    if len(every) >= GLOBAL_HOUR:
+        return False
+    q = _by_address.setdefault(bucket(address), deque())
     while q and now - q[0] > 3600:
         q.popleft()
     if len(q) >= limit:
         return False
     q.append(now)
+    every.append(now)
     if len(_by_address) > 10_000:  # bounded memory: forget addresses with nothing in the window
         for k in [k for k, d in _by_address.items() if not d]:
             del _by_address[k]
@@ -286,7 +303,7 @@ async def draft(
     """The model call alone, outside any lock: Claude, or the rules when Claude can't or the address is past its cap."""
     names = sorted((await session.execute(select(Client.name))).scalars())
     if address is not None and not address_allows(address):
-        return rules_draft(text, names, f"This address has used its {PER_ADDRESS_HOUR} Claude drafts for the hour")
+        return rules_draft(text, names, "The demo's Claude drafts for this hour are used up")
     return await drafter(text, names)
 
 

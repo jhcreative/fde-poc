@@ -85,3 +85,7 @@ def _no_live_claude(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr(intake, "_client", None)
     monkeypatch.setattr(intake, "_by_address", {})  # each test starts with every address under its cap
+    from ofs import api
+
+    monkeypatch.setattr(api, "_recent", [])
+    monkeypatch.setattr(api, "_last_request", {})

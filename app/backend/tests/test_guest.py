@@ -101,5 +101,36 @@ async def test_past_the_address_cap_the_rules_draft_and_say_why(
     second = await intake.draft(seeded, text, fake_claude, address="10.0.0.1")
     other = await intake.draft(seeded, text, fake_claude, address="10.0.0.2")
     assert first.fallback_reason == "stand-in for Claude" and other.fallback_reason == "stand-in for Claude"
-    assert second.by == "rules" and second.fallback_reason == "This address has used its 1 Claude drafts for the hour"
+    assert second.by == "rules" and second.fallback_reason == "The demo's Claude drafts for this hour are used up"
     assert len(calls) == 2
+
+
+def test_an_ipv6_visitor_counts_as_one_slash_64(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(intake, "_by_address", {})
+    assert intake.bucket("2001:db8:1:2::1") == intake.bucket("2001:db8:1:2:ffff::9") == "2001:db8:1:2::/64"
+    assert intake.bucket("203.0.113.7") == "203.0.113.7"
+    assert intake.address_allows("2001:db8:1:2::1", limit=1)
+    assert not intake.address_allows("2001:db8:1:2::2", limit=1)
+
+
+def test_the_hourly_global_cap_holds_across_addresses(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(intake, "_by_address", {})
+    monkeypatch.setattr(intake, "GLOBAL_HOUR", 3)
+    assert [intake.address_allows(f"198.51.100.{i}", limit=5) for i in range(4)] == [True, True, True, False]
+
+
+async def test_guests_sharing_a_login_dont_lock_each_other_out(
+    logins: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two visitors at two addresses, one coordinator login: each gets their own few-second throttle."""
+    from ofs.main import app
+
+    monkeypatch.setenv("GUEST_LOGINS", "1")
+    codes = []
+    for address in ("198.51.100.1", "198.51.100.2"):
+        transport = httpx.ASGITransport(app=app, client=(address, 1234))
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+            await c.post("/api/auth/guest", json={"role": "coordinator"})
+            codes.append((await c.post("/api/intake/simulate")).status_code)
+            codes.append((await c.post("/api/intake/simulate")).status_code)
+    assert codes == [200, 429, 200, 429]

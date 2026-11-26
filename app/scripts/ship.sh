@@ -83,10 +83,13 @@ fi
 
 # 4b. The public proof (2026-11-25): guest sign-in on, and the demo data back to the seed every night at 07:00 UTC
 # (2 or 3 am Eastern). Both idempotent: a redeploy leaves one setting and one cron line.
-on_box "cd $REMOTE && (grep -q '^GUEST_LOGINS=' .env && sed -i 's/^GUEST_LOGINS=.*/GUEST_LOGINS=1/' .env || echo GUEST_LOGINS=1 >> .env)"
-RESET="0 7 * * * cd $REMOTE && docker compose exec -T backend python -m ofs.seed >/dev/null 2>&1  # ofs-nightly-reset"
+# .env may lack a final newline: add one before appending, or the new line joins OFS_TAG= (W2 review, 4).
+on_box "cd $REMOTE && sed -i -e '\$a\\' .env && (grep -q '^GUEST_LOGINS=' .env && sed -i 's/^GUEST_LOGINS=.*/GUEST_LOGINS=1/' .env || echo GUEST_LOGINS=1 >> .env)"
+[ "$(on_box "grep -c '^GUEST_LOGINS=1\$' $REMOTE/.env")" = 1 ] || fail "$REMOTE/.env doesn't set GUEST_LOGINS=1 exactly once"
+# Each run's date and outcome land in a log, so a failing reset is seen (W2 review, 5).
+RESET="0 7 * * * cd $REMOTE && { date -u +\%FT\%TZ; docker compose exec -T backend python -m ofs.seed; } >> $REMOTE/nightly-reset.log 2>&1  # ofs-nightly-reset"
 on_box "(crontab -l 2>/dev/null | grep -v 'ofs-nightly-reset'; echo '$RESET') | crontab -"
-on_box "crontab -l | grep -c ofs-nightly-reset" | grep -qx 1 || fail "the nightly reset isn't in the deploy user's crontab exactly once"
+[ "$(on_box "crontab -l | grep -c ofs-nightly-reset")" = 1 ] || fail "the nightly reset isn't in the deploy user's crontab exactly once"
 
 # 5. Ship the images and the compose files; start the new tag.
 echo "== 5. load and start $TAG"
