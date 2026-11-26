@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble the final presentation: every page-N.html in this folder, landscape 11 x 8.5, in page order, into
-../kessler-poc-final.pdf, with a PNG preview of each page in preview/. Plan: docs/plans/2026-11-16-final-presentation.md.
+../kessler-poc-deck.pdf, with a PNG preview of each page in preview/. Plan: docs/plans/2026-11-16-final-presentation.md.
 
 The pages are the source (PP-11). The text pages (1, 3, 5, 7, 9) are written by hand and this script never writes
 them: it formats them with the pinned Prettier, which changes layout only, then renders. The graphic pages
@@ -8,9 +8,9 @@ them: it formats them with the pinned Prettier, which changes layout only, then 
 
     python3 assemble.py
 
-Page 9 lists the demo passwords (John, 2026-11-17: "risk is minimal, will pull the live app down within the week").
-The page's source holds placeholders, {{password:<email>}}; they're filled in the browser, in memory, from the secrets
-store, after the preview is taken. So the passwords live only inside the PDF, and .gitignore keeps the PDF out of git.
+Since 2026-11-26 page 9 points to guest sign-in, one click per role, and carries no password, so the PDF is committed
+as ../kessler-poc-deck.pdf. The fill below stays for a page that ever holds a {{password:<email>}} placeholder again;
+such a PDF must not be committed.
 """
 import io
 import re
@@ -24,7 +24,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 from pypdf import PdfReader, PdfWriter  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "Kessler-Facility-Services-proof-of-concept-2026-11-17.pdf"
+OUT = HERE.parent / "kessler-poc-deck.pdf"  # committed: since 2026-11-26 page 9 has guest sign-in, no passwords
 LOGINS = Path.home() / "jhc/secrets/kessler-poc/box-apps-demo-logins.env"   # the live box's logins
 FILL = r"""(pw) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, left = 0;
   while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/\{\{password:([^}]+)\}\}/g, (m, e) => pw[e] ?? m);
