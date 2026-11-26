@@ -1,8 +1,8 @@
 # FDE POC: JHC engagement
 
-Engagement repo for **FDE POC** (prospect). John's role-play FDE exercise: the proof of
-concept John builds from the client role play in the discovery session (2026-11-12). We run it exactly like a
-new JHC client engagement: same skeleton, same gates, same paper trail. Current state lives in `docs/status.md`.
+A proof of concept from a **role-play FDE exercise** (2026-11-12): a client call, then three business days to a
+working app. Kept as JHC's public proof of work (2026-11-25): always framed as a proof-of-concept exercise on
+synthetic data, built in three business days, exactly as it was. Current state lives in `docs/status.md`.
 
 ## Team OS
 

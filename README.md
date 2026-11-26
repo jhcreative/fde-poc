@@ -3,10 +3,14 @@
 **One service request, one shared record, five live views.** Built by John Hiemstra Creative in three business
 days, from the first discovery call to a working app, with every decision written down along the way.
 
+**Start with the story (2 minutes): [johnhiemstra.com/work/fde-poc](https://johnhiemstra.com/work/fde-poc).** A role-play
+FDE exercise: a client call, a nine-step process from request to payment, and three business days to show a fix.
+This repo is the depth behind it: the code, the tests and every decision.
+
 | ▶ Watch | ● Use | ☰ Read |
 |---|---|---|
 | [**The 3-minute demo**](https://youtu.be/bLh9DnSz3Zo) | [**kfs.apps.johnhiemstra.com**](https://kfs.apps.johnhiemstra.com) | [**Where things stand today**](docs/status.md) |
-| Five screens, one request, start to finish | Logins for every role are on page 9 of the PDF | Live version, rollback, what's next |
+| Five screens, one request, start to finish | A guest login for every role is on the sign-in page | Live version, rollback, what's next |
 
 [![Five views of one job record, each updating live: coordinator, dispatch, the tech's phone, the controller and an overview](docs/delivery/video/stills/still-0135-assign-grid.png)](https://youtu.be/bLh9DnSz3Zo)
 
@@ -33,7 +37,7 @@ once. Click it to watch.</sub>
 | | Stop | Time | What you get |
 |---|---|---|---|
 | **1** | [Watch the demo](https://youtu.be/bLh9DnSz3Zo) | 3 min | One request from intake to paid, in all five views at once |
-| **2** | Read the PDF that came with our email | 5 min | Today's request flow, nine efficiencies with hours and priority, the case for one record |
+| **2** | [Read the nine-page deck](docs/flow/kessler-poc-deck.pdf) | 5 min | Today's request flow, nine efficiencies with hours and priority, the case for one record |
 | **3** | [Sign in](https://kfs.apps.johnhiemstra.com) as two roles, side by side | 2 min | A change in one view lands in the other within a second |
 
 Then come back here for the code, the tests and the paper trail.
@@ -97,7 +101,7 @@ Read in the order that suits you. Every folder below is linked.
 | If you want to know | Open | What's inside |
 |---|---|---|
 | Where things stand today | [`docs/status.md`](docs/status.md) | Live version, rollback, what's next. Overwritten, never appended |
-| What we heard from you | [`docs/meetings/`](docs/meetings) | Discovery notes from the the discovery session session |
+| What we heard in discovery | [`docs/meetings/`](docs/meetings) | Notes from the role-played client call |
 | What we looked up | [`docs/research/`](docs/research) | FacilIT, the vendors, the chains' rules |
 | The plan we built to | [`docs/plans/`](docs/plans) | The POC plan, the test strategy, the final presentation |
 | Why we chose what we chose | [`docs/adr/`](docs/adr) | Five decisions, each with the options we turned down |
