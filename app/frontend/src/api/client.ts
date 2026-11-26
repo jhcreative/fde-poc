@@ -1,5 +1,5 @@
 // Typed calls to the API. Same origin: Caddy serves the views and proxies /api, so the session cookie just works.
-import type { Aging, CommandIn, CommandResult, ContractOut, EventEnvelope, InvoiceOut, Job, Me, Overview, Recommendation, Refusal, TechOut } from "./types";
+import type { Aging, CommandIn, CommandResult, ContractOut, EventEnvelope, InvoiceOut, Job, Me, Overview, Recommendation, Refusal, Role, TechOut } from "./types";
 
 export class ApiError extends Error {
   constructor(
@@ -32,6 +32,8 @@ export const api = {
   login: (email: string, password: string) =>
     call<Me>("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   logout: () => call<void>("/api/auth/logout", { method: "POST" }),
+  guestStatus: () => call<{ enabled: boolean }>("/api/auth/guest"),
+  guest: (role: Role) => call<Me>("/api/auth/guest", { method: "POST", body: JSON.stringify({ role }) }),
   jobs: (query = "") => call<Job[]>(`/api/jobs${query}`),
   overview: () => call<Overview>("/api/overview"),
   events: (jobId: string) => call<EventEnvelope[]>(`/api/jobs/${jobId}/events`),

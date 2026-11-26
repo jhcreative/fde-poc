@@ -1,6 +1,18 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
+import { api } from "../api/client";
+import type { Role } from "../api/types";
 import { homeFor, useAuth } from "../auth";
+
+// One click per role, in the order the work flows (the public proof, 2026-11-25). Shown only when the server says
+// guest sign-in is on; each line is what to try first, from the deck's page 9.
+export const GUEST_ROLES: { role: Role; name: string; tryThis: string }[] = [
+  { role: "coordinator", name: "Coordinator", tryThis: "Check Claude's draft of a new request, then approve it for dispatch." },
+  { role: "dispatcher", name: "Dispatch", tryThis: "Assign the recommended tech, and read why it was recommended." },
+  { role: "tech", name: "Tech", tryThis: "On a phone: work the job, take the sign-off and close it." },
+  { role: "controller", name: "Controller", tryThis: "Approve the drafted invoice and send it to QuickBooks." },
+  { role: "exec", name: "Overview", tryThis: "Watch every job move, and the time each step takes." },
+];
 
 // A password pasted from the PDF can carry what a masked field hides: a trailing space, a typographic dash for a
 // hyphen, an invisible soft hyphen. Every demo password is plain letters, digits and hyphens, so these are cleaned.
@@ -9,13 +21,17 @@ export function cleanPassword(raw: string): string {
 }
 
 export function Login() {
-  const { me, signIn } = useAuth();
+  const { me, signIn, signInAsGuest } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState(false);
+  const [guests, setGuests] = useState(false);
+  useEffect(() => {
+    api.guestStatus().then((s) => setGuests(s.enabled)).catch(() => setGuests(false));
+  }, []);
   if (me) return <Navigate to={homeFor(me.role)} replace />;
 
   const submit = async (e: FormEvent) => {
@@ -32,9 +48,42 @@ export function Login() {
     }
   };
 
+  const asGuest = async (role: Role) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const who = await signInAsGuest(role);
+      navigate(homeFor(who.role), { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign in failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
-    <main className="login">
+    <main className={guests ? "login login-guests" : "login"}>
       <h1>Kessler Facility Services</h1>
+      {guests && (
+        <section className="guests" aria-labelledby="try-as">
+          <h2 id="try-as">Choose a role</h2>
+          <p className="guest-note">
+            A proof of concept with synthetic data. Open two roles side by side, each in its own private window, and
+            follow one request through. The data resets every&nbsp;night.
+          </p>
+          <ul>
+            {GUEST_ROLES.map((g) => (
+              <li key={g.role}>
+                <button type="button" className="guest" disabled={busy} onClick={() => void asGuest(g.role)}>
+                  <span className="guest-name">{g.name}</span>
+                  <span className="guest-try">{g.tryThis}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <h2 className="password-head">Or sign in with a password</h2>
+        </section>
+      )}
       <form onSubmit={submit} noValidate>
         <div className="field">
           <label htmlFor="email">Email</label>

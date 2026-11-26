@@ -9,6 +9,10 @@ What this defends against, and how:
 - A login removed or disabled while its cookie lives: every request re-reads the account and the person.
 - A forged cookie: HS256 with SESSION_SECRET, which lives only in the environment.
 
+Guest sign-in (2026-11-25, the public proof): with GUEST_LOGINS=1 the sign-in page offers one click per role, no
+password. It signs in as that role's demo login, so a guest can do only what that role can, and the per-address limit
+below applies. The passwords stay secret and still work. Off by default; the box turns it on.
+
 Accepted for the demo (Orly): no server-side session list, so logout clears the cookie rather than revoking it; the
 cookie lasts 12 hours. Outbound email is off: there's no password reset, because the demo logins use a domain
 we don't own (kfs.com).
@@ -64,6 +68,18 @@ def hash_password(password: str) -> str:
 class Caller:
     person: Person
     role: Role
+
+
+def guest_enabled() -> bool:
+    return os.environ.get("GUEST_LOGINS", "0") == "1"
+
+
+class GuestIn(BaseModel):
+    role: Role
+
+
+class GuestStatus(BaseModel):
+    enabled: bool
 
 
 class LoginIn(BaseModel):
@@ -156,8 +172,37 @@ async def login(body: LoginIn, request: Request, response: Response, session: As
     person = await _person_for(session, email) if user and ok else None
     if person is None:
         raise HTTPException(401, "That email and password don't match")
+    _set_session(response, email)
+    return await _me(session, person, email)
+
+
+def _set_session(response: Response, email: str) -> None:
     token = jwt.encode({"sub": email, "exp": int(time.time()) + TTL_SECONDS}, _secret(), algorithm="HS256")
     response.set_cookie(COOKIE, token, max_age=TTL_SECONDS, httponly=True, secure=_secure(), samesite="lax", path="/")
+
+
+@router.get("/guest", response_model=GuestStatus)
+async def guest_status() -> GuestStatus:
+    """Whether the sign-in page offers one-click guest sign-in."""
+    return GuestStatus(enabled=guest_enabled())
+
+
+@router.post("/guest", response_model=Me)
+async def guest(body: GuestIn, request: Request, response: Response, session: AsyncSession = SESSION) -> Me:
+    """Sign in as a role's demo login, no password: only when GUEST_LOGINS=1, and limited per address."""
+    check_origin(request)
+    if not guest_enabled():
+        raise HTTPException(404, "Guest sign-in is off")
+    address = request.client.host if request.client else "unknown"
+    if _rate_limited(f"guest {address}", LOGIN_LIMIT_ADDRESS):
+        raise HTTPException(429, "Too many attempts; wait a minute")
+    email = await session.scalar(
+        select(Person.email).where(Person.role == body.role.value, Person.email.is_not(None)).limit(1)
+    )
+    person = await _person_for(session, email) if email else None
+    if person is None or email is None:
+        raise HTTPException(404, "No guest login for that role")
+    _set_session(response, email)
     return await _me(session, person, email)
 
 

@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 LOGINS="${E2E_LOGINS:-$HOME/jhc/secrets/kessler-poc/local-demo-logins.env}"
 set -a; . ./.env; set +a
+export GUEST_LOGINS=1   # as on the box: the sign-in page offers one click per role
 docker compose up -d --wait --build >/dev/null
 # A fresh backend process: the login rate limit lives in memory, and back-to-back runs from one address would hit it.
 docker compose restart backend >/dev/null && docker compose up -d --wait >/dev/null

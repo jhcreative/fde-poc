@@ -81,6 +81,13 @@ if [ "$FIRST" = 1 ]; then
     || fail "$REMOTE/demo-logins.env must exist, owned by 10001 (the container's app user), mode 600"
 fi
 
+# 4b. The public proof (2026-11-25): guest sign-in on, and the demo data back to the seed every night at 07:00 UTC
+# (2 or 3 am Eastern). Both idempotent: a redeploy leaves one setting and one cron line.
+on_box "cd $REMOTE && (grep -q '^GUEST_LOGINS=' .env && sed -i 's/^GUEST_LOGINS=.*/GUEST_LOGINS=1/' .env || echo GUEST_LOGINS=1 >> .env)"
+RESET="0 7 * * * cd $REMOTE && docker compose exec -T backend python -m ofs.seed >/dev/null 2>&1  # ofs-nightly-reset"
+on_box "(crontab -l 2>/dev/null | grep -v 'ofs-nightly-reset'; echo '$RESET') | crontab -"
+on_box "crontab -l | grep -c ofs-nightly-reset" | grep -qx 1 || fail "the nightly reset isn't in the deploy user's crontab exactly once"
+
 # 5. Ship the images and the compose files; start the new tag.
 echo "== 5. load and start $TAG"
 docker save "ofs-backend:$TAG" "ofs-web:$TAG" | gzip | on_box "gunzip | docker load" >/dev/null

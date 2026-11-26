@@ -87,6 +87,16 @@ main { padding: 16px 24px 40px; }
 /* Login: one form, the message out of flow so nothing moves (PQ-12). */
 .login { max-width: 360px; margin: 12vh auto 0; padding: 0 24px; }
 .login h1 { font: 600 1.5rem var(--font); color: var(--heading); margin: 0 0 24px; }
+.login-guests { max-width: 520px; margin-top: 8vh; }
+.guests h2 { font: 600 1.0625rem var(--font); color: var(--heading); margin: 0 0 8px; }
+.guest-note { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+.guests ul { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 8px; }
+.guest { inline-size: 100%; display: grid; gap: 2px; text-align: start; padding: 10px 14px; font: inherit; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); cursor: pointer; }
+.guest:hover:not(:disabled), .guest:focus-visible { border-color: var(--primary); }
+.guest:disabled { cursor: progress; opacity: 0.6; }
+.guest-name { font: 600 0.9375rem var(--font); color: var(--heading); }
+.guest-try { font-size: 0.875rem; line-height: 1.4; }
+.password-head { margin-top: 8px; }
 .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 28px; position: relative; }
 .field label { font: 500 0.875rem var(--util); }
 .field input { block-size: 40px; padding: 0 10px; font: inherit; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }

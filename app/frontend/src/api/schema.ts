@@ -5,6 +5,30 @@
  */
 
 export interface paths {
+    "/api/auth/guest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Guest Status
+         * @description Whether the sign-in page offers one-click guest sign-in.
+         */
+        get: operations["guest_status_api_auth_guest_get"];
+        put?: never;
+        /**
+         * Guest
+         * @description Sign in as a role's demo login, no password: only when GUEST_LOGINS=1, and limited per address.
+         */
+        post: operations["guest_api_auth_guest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -567,6 +591,15 @@ export interface components {
              */
             parts?: ("none" | "on_truck" | "special_order") | null;
         };
+        /** GuestIn */
+        GuestIn: {
+            role: components["schemas"]["Role"];
+        };
+        /** GuestStatus */
+        GuestStatus: {
+            /** Enabled */
+            enabled: boolean;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -925,6 +958,59 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    guest_status_api_auth_guest_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestStatus"];
+                };
+            };
+        };
+    };
+    guest_api_auth_guest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     login_api_auth_login_post: {
         parameters: {
             query?: never;

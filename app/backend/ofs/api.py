@@ -198,7 +198,9 @@ async def simulate_request(
         rng,
         sources.SiteRef(client.name, client.channel, prefix, site.store_number, site.city, site.state, site.contact),
     )
-    drafted = await intake.draft(session, src.text)  # seconds with Claude: before the lock, so no write waits on it
+    address = request.client.host if request.client else "unknown"
+    # Seconds with Claude: drafted before the lock, so no write waits on it.
+    drafted = await intake.draft(session, src.text, address=address)
     async with WRITE_LOCK:
         try:
             job, event = await intake.draft_job(session, src.text, src.channel, intake.SIMULATOR, drafted=drafted)

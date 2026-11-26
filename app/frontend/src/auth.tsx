@@ -7,6 +7,7 @@ interface Auth {
   me: Me | null;
   checked: boolean;
   signIn: (email: string, password: string) => Promise<Me>;
+  signInAsGuest: (role: Role) => Promise<Me>;
   signOut: () => Promise<void>;
   signedOut: () => void; // the server ended the session (a 401 or a socket closed with 4401)
 }
@@ -29,6 +30,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMe(who);
     return who;
   }, []);
+  const signInAsGuest = useCallback(async (role: Role) => {
+    const who = await api.guest(role);
+    setMe(who);
+    return who;
+  }, []);
   const signOut = useCallback(async () => {
     await api.logout().catch(() => undefined);
     setMe(null);
@@ -38,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMe(null);
     navigate("/login");
   }, [navigate]);
-  return <AuthContext value={{ me, checked, signIn, signOut, signedOut }}>{children}</AuthContext>;
+  return <AuthContext value={{ me, checked, signIn, signInAsGuest, signOut, signedOut }}>{children}</AuthContext>;
 }
 
 export function useAuth(): Auth {

@@ -10,7 +10,8 @@ read from the environment (`ANTHROPIC_API_KEY`, from `~/jhc/secrets/anthropic.en
 synthetic request text is sent, and each call's tokens are logged on the job's event, not the prompt.
 
 Cost controls (Cesar): a daily call cap in the app (`OFS_CLAUDE_DAILY_LIMIT`, default 300), on top of the spend cap
-and alert John sets on the account.
+and alert John sets on the account. Guests share the demo logins, so there is also a cap per visitor address
+(`OFS_CLAUDE_PER_ADDRESS_HOUR`, default 20 an hour): past it, the rules draft, labelled with the reason (Orly).
 """
 
 from __future__ import annotations
@@ -18,7 +19,9 @@ from __future__ import annotations
 import os
 import re
 import statistics
+import time
 import uuid
+from collections import deque
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any, Literal, Protocol
@@ -90,6 +93,26 @@ class _Budget:
 
 
 budget = _Budget(limit=int(os.environ.get("OFS_CLAUDE_DAILY_LIMIT", "300")))
+PER_ADDRESS_HOUR = int(os.environ.get("OFS_CLAUDE_PER_ADDRESS_HOUR", "20"))
+_by_address: dict[str, deque[float]] = {}
+
+
+def address_allows(address: str, limit: int | None = None) -> bool:
+    """One more Claude draft for this visitor address this hour? Counts the draft when it says yes."""
+    limit = PER_ADDRESS_HOUR if limit is None else limit
+    now = time.monotonic()
+    q = _by_address.setdefault(address, deque())
+    while q and now - q[0] > 3600:
+        q.popleft()
+    if len(q) >= limit:
+        return False
+    q.append(now)
+    if len(_by_address) > 10_000:  # bounded memory: forget addresses with nothing in the window
+        for k in [k for k, d in _by_address.items() if not d]:
+            del _by_address[k]
+    return True
+
+
 _client: anthropic.AsyncAnthropic | None = None
 
 
@@ -257,9 +280,13 @@ async def draft_job(
     return job, event
 
 
-async def draft(session: AsyncSession, text: str, drafter: Drafter = claude_drafter) -> Drafted:
-    """The model call alone, outside any lock: Claude, or the rules when Claude can't."""
+async def draft(
+    session: AsyncSession, text: str, drafter: Drafter = claude_drafter, address: str | None = None
+) -> Drafted:
+    """The model call alone, outside any lock: Claude, or the rules when Claude can't or the address is past its cap."""
     names = sorted((await session.execute(select(Client.name))).scalars())
+    if address is not None and not address_allows(address):
+        return rules_draft(text, names, f"This address has used its {PER_ADDRESS_HOUR} Claude drafts for the hour")
     return await drafter(text, names)
 
 

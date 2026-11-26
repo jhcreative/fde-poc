@@ -7,7 +7,9 @@
 2. The page carries noindex (the header and robots.txt) and the strict CSP.
 3. exec@ signs in; the cookie is HttpOnly, and Secure on https.
 4. R1: a WebSocket opens through the URL (on the box: the edge Caddy, the site's Caddy, the backend) and says hello.
-   Then the coordinator sends in a new request over HTTP, and the exec's socket hears it within 10 s.
+   Then the coordinator sends in a new request over HTTP, and the exec's socket hears it within 10 s, drafted by
+   Claude (the guest-facing path: a rules draft here means the key, the cap or the call is wrong).
+5. Guest sign-in is on, and a guest signs in as the coordinator with one click (the public proof, 2026-11-25).
 
 Step 4 creates one draft job, labelled the simulator, as the demo's New request does. Prints PASS or FAIL per check;
 exit 0 only if all pass. Passwords are read from the file and never printed.
@@ -89,7 +91,9 @@ async def main() -> int:
             coord.call("POST", "/api/auth/login", {"email": "coord@kfs.com", "password": logins["coord@kfs.com"]})
             started = time.monotonic()
             status, _, body = coord.call("POST", "/api/intake/simulate")
-            number = json.loads(body)["job"]["number"] if status == 200 else None
+            job = json.loads(body)["job"] if status == 200 else {}
+            number = job.get("number")
+            check(job.get("drafted_by") == "claude", f"the new request was drafted by {job.get('drafted_by')}")
             heard = None
             while time.monotonic() - started < 10:
                 msg = json.loads(await asyncio.wait_for(ws.recv(), 10))
@@ -100,6 +104,12 @@ async def main() -> int:
                   + (f" in {heard * 1000:.0f} ms, drafting included" if heard else ""))
     except Exception as exc:  # any failure to connect is the finding
         check(False, f"R1: the WebSocket failed: {type(exc).__name__}: {exc}")
+
+    guest = Session(base)
+    _, _, body = guest.call("GET", "/api/auth/guest")
+    check(json.loads(body or b"{}").get("enabled") is True, "guest sign-in is on")
+    status, _, body = guest.call("POST", "/api/auth/guest", {"role": "coordinator"})
+    check(status == 200 and json.loads(body).get("role") == "coordinator", "a guest signs in as the coordinator")
 
     failed = [w for ok, w in results if not ok]
     print(f"\n{len(results) - len(failed)} of {len(results)} passed")

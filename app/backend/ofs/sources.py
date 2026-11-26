@@ -1,8 +1,8 @@
 """Synthetic requests, as they arrive (plan §7): a portal record, a store email, a FacilIT ticket.
 
 Nothing here is real. The simulator writes these; Claude (or the rules) drafts a job from them. The three shapes
-differ the way the discovery session described the doors differing: Bullseye's portal is structured, store emails are prose, and
-FacilIT tickets sit in between.
+differ the way the discovery session described the doors differing: Bullseye's portal is structured, store emails
+are prose, and FacilIT tickets sit in between.
 """
 
 from __future__ import annotations
