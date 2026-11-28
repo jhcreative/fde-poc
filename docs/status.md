@@ -23,6 +23,6 @@ Commit IDs changed in the rewrite, so a commit cited in the journal or a release
 |---|---|---|---|
 | K | A new Anthropic key in `~/jhc/secrets/anthropic.env` and on the box, then a backend restart | John, then Rob | `check-live.py` 10 of 10 |
 | P | The repo goes public | John | After K: the README promises Claude drafts |
-| W3 | The preface, about 400 words | Robert; Lisa gates | John's cut |
-| W4 | The story at johnhiemstra.com/work/fde-poc | Nathan, Madi; Jony | Live on John's go |
-| W5 | The LinkedIn post and the warm-email template | Zara, Maya; Lisa gates | Drafts in John's hands |
+| W3 | The preface: drafted, Lisa passed (`johnhiemstra-com/docs/prd/work-fde-poc/`) | John | His cut |
+| W4 | The story page: on the local twin at `/digital/fde-poc`, `/work/fde-poc` redirects; run sheet `johnhiemstra-com/docs/releases/2026-11-28-work-fde-poc-RUNSHEET.md` | John (go, and where the page lives) | Live after K and P |
+| W5 | Post 05 and the warm-email template: drafted, gated (`johnhiemstra/social/05-fde-poc/`, `professional/warm-lead-email-fde-poc.md`) | John | He posts and sends, after W4 |
