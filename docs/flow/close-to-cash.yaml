@@ -7,7 +7,7 @@ version: draft-1
 date: 2026-11-12
 why: >
   The disputes ($80K-$200K a year, written off) are born before the work, when approval isn't on record.
-  This flow checks the record before an invoice leaves, so the invoice OF sends is one the client will pay.
+  This flow checks the record before an invoice leaves, so the invoice Kessler sends is one the client will pay.
 architecture: >
   Same harness as flow 1: the job record holds the approval, the signature and the contract terms;
   QuickBooks and each client's invoice format are adapters.
@@ -73,7 +73,7 @@ events:
     source: proposed
     when: a closed job is missing an approval the rules required, a signature or a PO
     system: holds the invoice and tells billing and the coordinator what is missing and from whom
-    why: today OF invoices anyway, because with the work done it's the only way to get paid (John); this makes the gap visible before, not after
+    why: today Kessler invoices anyway, because with the work done it's the only way to get paid (John); this makes the gap visible before, not after
 
 edges:
   - [flow-1-request-to-onsite, close, job ready to close]

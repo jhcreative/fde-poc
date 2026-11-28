@@ -6,7 +6,7 @@ Accepted (John, 2026-11-12)
 ## Context
 Kessler Facility Services takes work in through Target's portal, Starbucks store emails, other clients' emails and
 attachments, and FacilIT for smaller clients, and keeps its records in FieldDesk. Research (`docs/research/2026-11-12-facilit-deep.md`)
-found FacilIT sells a full work-order-to-invoice system with a field app, approvals, billing and connectors, which OF
+found FacilIT sells a full work-order-to-invoice system with a field app, approvals, billing and connectors, which Kessler
 seems to use only as a connection. Options: (a) our own layer above every system; (b) FacilIT as the core, building
 only what it can't do.
 

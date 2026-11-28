@@ -41,8 +41,8 @@ John has more notes; they come in through the Socratic rounds in `../plans/` int
 - **Target:** Kessler Facility Services staff log into Target's portal (email and password) to pick up work.
 - **Starbucks:** sends email from an address that identifies the store.
 - **Others:** a mix of email and attachments to start a request.
-- OF staff **enter all of it by hand** into **FieldDesk**, the SaaS source of truth.
-- **FacilIT:** another SaaS, used by only some clients, which OF pays to connect to. To research.
+- Kessler staff **enter all of it by hand** into **FieldDesk**, the SaaS source of truth.
+- **FacilIT:** another SaaS, used by only some clients, which Kessler pays to connect to. To research.
 - Intake is **complete when the request lands with a coordinator**, who owns it for its whole life.
 
 ### Step 2: Coordination (John, 2026-11-12)
@@ -82,7 +82,7 @@ John has more notes; they come in through the Socratic rounds in `../plans/` int
 - **$80,000 to $200,000 a year in disputed invoices** for work not approved before it was done.
 - Scale (Angela's arithmetic): 20,000 requests a quarter is about 80,000 a year, so $1 to $2.50 per request on average.
 - Job size: **$2,000 to $50,000** (Dana).
-- The figure is **Dana's**. OF **takes the loss in accounting**: written off.
+- The figure is **Dana's**. Kessler **takes the loss in accounting**: written off.
 - John's read: it's **contractual knowledge that has to reach the tech** so they don't go off the reservation. If Target
   caps requests at **$25,000 without prior authorization** (John's example), the coordinator and the tech should know
   going in, and so should the system. The system should also **rate a tech's estimate against the history of like
@@ -121,11 +121,11 @@ John has more notes; they come in through the Socratic rounds in `../plans/` int
 ### Steps 6–9, follow-ups (John, 2026-11-12)
 
 - **Close to invoice:** Marcee goes and gets completed work reports from FieldDesk; timing varies with volume.
-- **The signature:** the client's local representative accepts the work done by the OF tech, signing in the field.
+- **The signature:** the client's local representative accepts the work done by the Kessler tech, signing in the field.
 - **Invoice formats:** about a dozen clients with my-way-or-the-highway formats. Research cases: **Target, CVS,
   Walgreens, Wegmans, ALDI**: what it takes to be a trusted vendor, and their invoicing rules.
 - **Aging (60–90 days) is not the concern.** The disputed invoices are, and they come after all is said and done. With
-  the work already done, OF submits the invoice even when the signature is missing or the contract is vague: it's the
+  the work already done, Kessler submits the invoice even when the signature is missing or the contract is vague: it's the
   only possible way to get paid in less-than-ideal circumstances.
 
 ### FieldDesk use (John, 2026-11-12)

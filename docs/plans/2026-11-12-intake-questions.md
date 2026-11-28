@@ -40,7 +40,7 @@ Batch 1 questions 2–5 fold into the step-by-step rounds below.
 | 1.6 | Volume and people: how many requests a week, how many intake staff, and does anyone own each channel (who checks the Target portal, and how often)? | |
 | 1.7 | "Accurately": how does anyone know an entry is right before the coordinator gets it? What happens when it's wrong? | |
 | 1.8 | The chains' rules at intake: response times, priority levels, a cap on cost without approval, penalties? Did Dana name any? | |
-| 1.9 | FacilIT: what do you know (which clients, what flows through it, what OF pays)? And is it a name from the role play we should treat as a black box with an assumed interface, rather than research? (Same question for FieldDesk.) | |
+| 1.9 | FacilIT: what do you know (which clients, what flows through it, what Kessler pays)? And is it a name from the role play we should treat as a black box with an assumed interface, rather than research? (Same question for FieldDesk.) | |
 | 1.10 | Your reflection: what does intake leak, and what number would show it? | |
 
 ## Steps 2–5 (answered 2026-11-12; notes in the meeting record)
@@ -50,7 +50,7 @@ Batch 1 questions 2–5 fold into the step-by-step rounds below.
 | # | Question | Answer |
 |---|---|---|
 | 2.1 | Are the three intake people also the coordinators? How many coordinators, techs and trucks in all, and how many open jobs does one coordinator carry? | |
-| 3.1 | Work done without approval: does the client pay anyway, dispute it, or does OF eat it? Did Dana put a figure on it? | $80K–$200K a year in disputed invoices for work not approved first. |
+| 3.1 | Work done without approval: does the client pay anyway, dispute it, or does Kessler eat it? Did Dana put a figure on it? | $80K–$200K a year in disputed invoices for work not approved first. |
 | 3.2 | Price caps and approval patterns: where do they live today (contract PDFs, someone's head), and how many rule sets: one per client, or per client by issue type? | |
 | 4.1 | Tony: what does he decide, with what information, and what happened the last time he was out? | |
 | 5.1 | Replace the empty notes field with five to eight fields: what are they? | Answered: see `2026-11-12-job-record-draft.md`. |
@@ -92,7 +92,7 @@ and the system gates any estimate over a cap; each estimate is scored against th
 | 7.1 | When she matches a job to its contract, PO and signature, what's missing most often, and how does she chase it? | The client's local rep signs off on the work in the field. |
 | 8.1 | How many invoice formats or portals does she deliver to? | About a dozen strict formats. Research Target, CVS, Walgreens, Wegmans, ALDI. |
 | 9.1 | How much sits past 60 or 90 days? Did Dana give days to payment? | Not the concern; disputes are. |
-| 9.2 | Where do the $80K–$200K disputes surface: when the client rejects the invoice, or later? Who finds out first? | After all is said and done. OF invoices anyway when the signature is missing or the contract is vague: the only way to get paid. |
+| 9.2 | Where do the $80K–$200K disputes surface: when the client rejects the invoice, or later? Who finds out first? | After all is said and done. Kessler invoices anyway when the signature is missing or the contract is vague: the only way to get paid. |
 
 ## Next discovery round: FacilIT (from `docs/research/2026-11-12-facilit-deep.md`, for Dana)
 
