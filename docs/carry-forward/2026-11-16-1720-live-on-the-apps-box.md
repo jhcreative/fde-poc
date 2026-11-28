@@ -33,8 +33,8 @@
 | Anthropic key | `~/jhc/secrets/anthropic.env` → `/srv/ofs/anthropic.env` (600), sent over ssh stdin, never printed |
 | Logins on the box | `/srv/ofs/demo-logins.env`, **owned 10001:10001, mode 600** (the container's `app` user) |
 
-Jess's token (`ovhcloud/jess-ship-api.env`, to 12-11) reads this box too (`/vps/*` is account-wide) but has no
-`/ip/` rights for it. Use the jhc-apps token here.
+Another site's deploy token reads this box too (`/vps/*` is account-wide) but has no `/ip/` rights for it. Use the
+jhc-apps token here.
 
 ## Permissions (what the next window can and can't run)
 

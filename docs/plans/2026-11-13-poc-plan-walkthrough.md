@@ -15,7 +15,7 @@ Plan: `2026-11-13-poc-plan.md`. Deck: `opportunities/kessler-facility-services-f
 
 | # | Question | Recommendation | Answer |
 |---|---|---|---|
-| Q1 | Host the POC on a fresh OVH VPS-1 ($5.75/mo), or as a third site on the John-account box with Jessica and Logan? | Fresh VPS-1: a demo reset never touches a client | |
+| Q1 | Host the POC on a fresh OVH VPS-1 ($5.75/mo), or as a third site on a box shared with two client sites? | Fresh VPS-1: a demo reset never touches a client | |
 | Q2 | Which URL? | `poc.johnhiemstra.com` (or `kessler.jhcreative…`) | |
 | Q3 | May the intake drafter call Claude, or is rule-based drafting enough for Monday? | Rule-based for Monday, with Claude behind a flag if you say yes | |
 | Q4 | Use real chain names (Target, Starbucks) as Dana did, or fictional ones? | Fictional on screen; say "a national retailer" out loud | |
