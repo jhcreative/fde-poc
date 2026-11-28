@@ -6,7 +6,10 @@ Repo: `~/jhc/curation/fde-poc` · Remote: `jhcreative/fde-poc` (private; created
 
 ## Live
 
-**https://kfs.apps.johnhiemstra.com**, v0.1.4, on JHC's apps box. Every client, site, tech and job is synthetic.
+**https://kfs.apps.johnhiemstra.com**, images `c68cd43` (v0.2.0, `docs/releases/v0.2.0.md`), 2026-11-26: guest
+sign-in, one click per role; the data resets nightly at 07:00 UTC. `check-live.py`: 9 of 10. **Claude drafting is
+down:** the Anthropic key is refused (401), so the rules draft every request, labelled. Waits on a new key (John).
+Rollback: snapshot `a56cdb32`, or images `ed7e009` (the release note).
 
 ## What this repo is
 
@@ -18,6 +21,8 @@ Commit IDs changed in the rewrite, so a commit cited in the journal or a release
 
 | # | Work | Owner | Done when |
 |---|---|---|---|
-| W2 | Guest logins, one per role, shown on the sign-in page; the data reset nightly; live Claude drafts for guests, rate-limited | Pete, Nathan, Rob; Orly | A guest signs in as two roles, makes a change, and the next morning's data is the seed again |
-| W2a | The deck re-rendered with the guest logins on page 9, committed as `docs/flow/kessler-poc-deck.pdf` | Angela | The README's stop 2 opens it |
+| K | A new Anthropic key in `~/jhc/secrets/anthropic.env` and on the box, then a backend restart | John, then Rob | `check-live.py` 10 of 10 |
+| P | The repo goes public | John | After K: the README promises Claude drafts |
+| W3 | The preface, about 400 words | Robert; Lisa gates | John's cut |
 | W4 | The story at johnhiemstra.com/work/fde-poc | Nathan, Madi; Jony | Live on John's go |
+| W5 | The LinkedIn post and the warm-email template | Zara, Maya; Lisa gates | Drafts in John's hands |
