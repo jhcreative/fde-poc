@@ -3,9 +3,9 @@
 **One service request, one shared record, five live views.** Built by John Hiemstra Creative in three business
 days, from the first discovery call to a working app, with every decision written down along the way.
 
-**Start with the story (2 minutes): [johnhiemstra.com/work/fde-poc](https://johnhiemstra.com/work/fde-poc).** A role-play
-FDE exercise: a client call, a nine-step process from request to payment, and three business days to show a fix.
-This repo is the depth behind it: the code, the tests and every decision.
+**Role-play FDE exercise:** a COO losing up to $200,000 a year on disputed invoices, a nine-step process from
+request to payment, and three business days to show a fix. **Start with the 3-minute demo below.** This repo is the
+depth behind it: the code, the tests and every decision.
 
 | ▶ Watch | ● Use | ☰ Read |
 |---|---|---|
