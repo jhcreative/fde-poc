@@ -10,8 +10,9 @@ read from the environment (`ANTHROPIC_API_KEY`, from `~/jhc/secrets/anthropic.en
 synthetic request text is sent, and each call's tokens are logged on the job's event, not the prompt.
 
 Cost controls (Cesar): a daily call cap in the app (`OFS_CLAUDE_DAILY_LIMIT`, default 300), on top of the spend cap
-and alert John sets on the account. Guests share the demo logins, so there is also a cap per visitor address
-(`OFS_CLAUDE_PER_ADDRESS_HOUR`, default 20 an hour): past it, the rules draft, labelled with the reason (Orly).
+and alert John sets on the account. Guests share the demo logins, so there are also caps per sign-in
+(`OFS_CLAUDE_PER_SESSION`, default 3) and per visitor address (`OFS_CLAUDE_PER_ADDRESS_DAY`, default 12 in any 24 hours;
+John, 2026-11-29), and 40 an hour across everyone: past any of them, the rules draft, labelled with the reason (Orly).
 """
 
 from __future__ import annotations
@@ -94,9 +95,12 @@ class _Budget:
 
 
 budget = _Budget(limit=int(os.environ.get("OFS_CLAUDE_DAILY_LIMIT", "300")))
-PER_ADDRESS_HOUR = int(os.environ.get("OFS_CLAUDE_PER_ADDRESS_HOUR", "20"))
+PER_SESSION = int(os.environ.get("OFS_CLAUDE_PER_SESSION", "3"))
+PER_ADDRESS_DAY = int(os.environ.get("OFS_CLAUDE_PER_ADDRESS_DAY", "12"))
 GLOBAL_HOUR = int(os.environ.get("OFS_CLAUDE_GLOBAL_HOUR", "40"))  # so one burst can't spend the whole day's cap
-_by_address: dict[str, deque[float]] = {}
+DAY, HOUR = 86_400.0, 3_600.0
+_by_address: dict[str, deque[float]] = {}  # per address, the last day's drafts; "*": everyone's, the last hour's
+_by_session: dict[str, int] = {}  # Claude drafts per sign-in; a session lasts 12 hours, so a count needs no window
 
 
 def bucket(address: str) -> str:
@@ -108,26 +112,38 @@ def bucket(address: str) -> str:
     return str(ipaddress.ip_network(f"{ip}/64", strict=False)) if ip.version == 6 else str(ip)
 
 
-def address_allows(address: str, limit: int | None = None) -> bool:
-    """One more Claude draft for this visitor address this hour? Counts the draft when it says yes."""
-    limit = PER_ADDRESS_HOUR if limit is None else limit
-    now = time.monotonic()
-    every = _by_address.setdefault("*", deque())
-    while every and now - every[0] > 3600:
-        every.popleft()
-    if len(every) >= GLOBAL_HOUR:
-        return False
-    q = _by_address.setdefault(bucket(address), deque())
-    while q and now - q[0] > 3600:
+def _recent(key: str, window: float, now: float) -> deque[float]:
+    q = _by_address.setdefault(key, deque())
+    while q and now - q[0] > window:
         q.popleft()
-    if len(q) >= limit:
-        return False
-    q.append(now)
+    return q
+
+
+def claude_refusal(address: str, session: str | None = None) -> str | None:
+    """None when Claude may draft one more (and that draft is counted); otherwise why the rules draft instead.
+
+    A guest who signs in again gets a new session, so the address cap is what holds a determined visitor; the
+    session cap keeps one sitting to a taste of the real thing (John, 2026-11-29)."""
+    now = time.monotonic()
+    every = _recent("*", HOUR, now)
+    mine = _recent(bucket(address), DAY, now)
+    if session is not None and _by_session.get(session, 0) >= PER_SESSION:
+        return f"This session's {PER_SESSION} Claude drafts are used up"
+    if len(mine) >= PER_ADDRESS_DAY:
+        return f"Your address's {PER_ADDRESS_DAY} Claude drafts for the day are used up"
+    if len(every) >= GLOBAL_HOUR:
+        return "The demo's Claude drafts for this hour are used up"
+    mine.append(now)
     every.append(now)
+    if session is not None:
+        _by_session[session] = _by_session.get(session, 0) + 1
     if len(_by_address) > 10_000:  # bounded memory: forget addresses with nothing in the window
         for k in [k for k, d in _by_address.items() if not d]:
             del _by_address[k]
-    return True
+    if len(_by_session) > 50_000:  # bounded memory: the oldest sign-ins first (a dict keeps insertion order)
+        for k in list(_by_session)[:10_000]:
+            del _by_session[k]
+    return None
 
 
 _client: anthropic.AsyncAnthropic | None = None
@@ -298,12 +314,16 @@ async def draft_job(
 
 
 async def draft(
-    session: AsyncSession, text: str, drafter: Drafter = claude_drafter, address: str | None = None
+    session: AsyncSession,
+    text: str,
+    drafter: Drafter = claude_drafter,
+    address: str | None = None,
+    sign_in: str | None = None,
 ) -> Drafted:
-    """The model call alone, outside any lock: Claude, or the rules when Claude can't or the address is past its cap."""
+    """The model call alone, outside any lock: Claude, or the rules when Claude can't or a cap is reached."""
     names = sorted((await session.execute(select(Client.name))).scalars())
-    if address is not None and not address_allows(address):
-        return rules_draft(text, names, "The demo's Claude drafts for this hour are used up")
+    if address is not None and (reason := claude_refusal(address, sign_in)):
+        return rules_draft(text, names, reason)
     return await drafter(text, names)
 
 

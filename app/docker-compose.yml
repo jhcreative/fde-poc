@@ -30,7 +30,8 @@ services:
     environment:
       <<: *env
       OFS_CLAUDE_DAILY_LIMIT: ${OFS_CLAUDE_DAILY_LIMIT:-300}
-      OFS_CLAUDE_PER_ADDRESS_HOUR: ${OFS_CLAUDE_PER_ADDRESS_HOUR:-20}
+      OFS_CLAUDE_PER_SESSION: ${OFS_CLAUDE_PER_SESSION:-3}
+      OFS_CLAUDE_PER_ADDRESS_DAY: ${OFS_CLAUDE_PER_ADDRESS_DAY:-12}
       # One-click guest sign-in per role (the public proof). Off locally unless set; the box sets GUEST_LOGINS=1.
       GUEST_LOGINS: ${GUEST_LOGINS:-0}
     # The Anthropic key, read at runtime from outside the repo (~/jhc/secrets/anthropic.env locally). Absent: the

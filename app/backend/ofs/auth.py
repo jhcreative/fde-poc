@@ -21,7 +21,9 @@ we don't own (kfs.com).
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import os
+import secrets
 import time
 import uuid
 from collections import defaultdict, deque
@@ -68,6 +70,7 @@ def hash_password(password: str) -> str:
 class Caller:
     person: Person
     role: Role
+    session: str = ""  # one sign-in: what the per-session Claude cap counts (guests share logins, not sessions)
 
 
 def guest_enabled() -> bool:
@@ -141,7 +144,9 @@ async def caller_for(session: AsyncSession, token: str | None) -> Caller | None:
     except jwt.PyJWTError:
         return None
     person = await _person_for(session, str(claims["sub"]))
-    return Caller(person=person, role=Role(person.role)) if person else None
+    # A cookie from before the session id existed counts as its own session, keyed by the token itself.
+    sid = str(claims.get("sid") or hashlib.sha256(token.encode()).hexdigest()[:32])
+    return Caller(person=person, role=Role(person.role), session=sid) if person else None
 
 
 async def current(request: Request, session: AsyncSession = SESSION) -> Caller:
@@ -177,7 +182,8 @@ async def login(body: LoginIn, request: Request, response: Response, session: As
 
 
 def _set_session(response: Response, email: str) -> None:
-    token = jwt.encode({"sub": email, "exp": int(time.time()) + TTL_SECONDS}, _secret(), algorithm="HS256")
+    claims = {"sub": email, "sid": secrets.token_hex(16), "exp": int(time.time()) + TTL_SECONDS}
+    token = jwt.encode(claims, _secret(), algorithm="HS256")
     response.set_cookie(COOKIE, token, max_age=TTL_SECONDS, httponly=True, secure=_secure(), samesite="lax", path="/")
 
 

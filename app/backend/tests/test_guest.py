@@ -1,4 +1,4 @@
-"""Guest sign-in and the per-address Claude cap (2026-11-25): the public proof's two new doors, and their limits."""
+"""Guest sign-in and the Claude caps per sign-in and per address: the public proof's doors, and their limits."""
 
 from __future__ import annotations
 
@@ -76,13 +76,30 @@ async def test_guest_sign_in_is_rate_limited_per_address(
     assert codes[:60] == [200] * 60 and codes[60] == 429
 
 
-def test_the_address_cap_counts_per_address_and_per_hour(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(intake, "_by_address", {})
-    assert [intake.address_allows("a", limit=2) for _ in range(3)] == [True, True, False]
-    assert intake.address_allows("b", limit=2)
-    intake._by_address["a"][0] -= 3601
-    intake._by_address["a"][1] -= 3601
-    assert intake.address_allows("a", limit=2)
+def test_the_address_cap_counts_per_address_and_per_day(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(intake, "PER_ADDRESS_DAY", 2)
+    assert [intake.claude_refusal("a") is None for _ in range(3)] == [True, True, False]
+    assert intake.claude_refusal("b") is None
+    intake._by_address["a"][0] -= 3601  # an hour on: still within the day
+    assert intake.claude_refusal("a") == "Your address's 2 Claude drafts for the day are used up"
+    intake._by_address["a"][0] -= 86_400
+    intake._by_address["a"][1] -= 86_400
+    assert intake.claude_refusal("a") is None
+
+
+def test_the_session_cap_counts_per_sign_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(intake, "PER_SESSION", 3)
+    assert [intake.claude_refusal(f"192.0.2.{i}", "s1") for i in range(3)] == [None, None, None]
+    assert intake.claude_refusal("192.0.2.9", "s1") == "This session's 3 Claude drafts are used up"
+    assert intake.claude_refusal("192.0.2.9", "s2") is None  # a new sign-in starts again; the address cap still holds
+
+
+def test_a_refused_draft_isnt_counted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(intake, "PER_SESSION", 1)
+    monkeypatch.setattr(intake, "PER_ADDRESS_DAY", 2)
+    assert intake.claude_refusal("a", "s1") is None
+    assert intake.claude_refusal("a", "s1") is not None  # refused by the session cap: the address keeps its second
+    assert intake.claude_refusal("a", "s2") is None
 
 
 async def test_past_the_address_cap_the_rules_draft_and_say_why(
@@ -94,29 +111,51 @@ async def test_past_the_address_cap_the_rules_draft_and_say_why(
         calls.append(text)
         return intake.rules_draft(text, clients, "stand-in for Claude")
 
-    monkeypatch.setattr(intake, "_by_address", {})
-    monkeypatch.setattr(intake, "PER_ADDRESS_HOUR", 1)
+    monkeypatch.setattr(intake, "PER_ADDRESS_DAY", 1)
     text = "Bullseye #1735 lighting"
     first = await intake.draft(seeded, text, fake_claude, address="10.0.0.1")
     second = await intake.draft(seeded, text, fake_claude, address="10.0.0.1")
     other = await intake.draft(seeded, text, fake_claude, address="10.0.0.2")
     assert first.fallback_reason == "stand-in for Claude" and other.fallback_reason == "stand-in for Claude"
-    assert second.by == "rules" and second.fallback_reason == "The demo's Claude drafts for this hour are used up"
+    assert second.by == "rules"
+    assert second.fallback_reason == "Your address's 1 Claude drafts for the day are used up"
     assert len(calls) == 2
 
 
 def test_an_ipv6_visitor_counts_as_one_slash_64(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(intake, "_by_address", {})
     assert intake.bucket("2001:db8:1:2::1") == intake.bucket("2001:db8:1:2:ffff::9") == "2001:db8:1:2::/64"
     assert intake.bucket("203.0.113.7") == "203.0.113.7"
-    assert intake.address_allows("2001:db8:1:2::1", limit=1)
-    assert not intake.address_allows("2001:db8:1:2::2", limit=1)
+    monkeypatch.setattr(intake, "PER_ADDRESS_DAY", 1)
+    assert intake.claude_refusal("2001:db8:1:2::1") is None
+    assert intake.claude_refusal("2001:db8:1:2::2") is not None
 
 
 def test_the_hourly_global_cap_holds_across_addresses(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(intake, "_by_address", {})
     monkeypatch.setattr(intake, "GLOBAL_HOUR", 3)
-    assert [intake.address_allows(f"198.51.100.{i}", limit=5) for i in range(4)] == [True, True, True, False]
+    assert [intake.claude_refusal(f"198.51.100.{i}") is None for i in range(4)] == [True, True, True, False]
+
+
+async def test_a_guest_gets_three_claude_drafts_a_sign_in(
+    logins: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Through the API: the fourth new request in one sign-in is drafted by the rules, and says why."""
+    from ofs import api
+    from ofs.main import app
+
+    monkeypatch.setenv("GUEST_LOGINS", "1")
+    monkeypatch.setattr(api, "SIMULATE_EVERY", 0.0)
+
+    def reasons(body: dict) -> list[str | None]:
+        return [e["payload"].get("fallback_reason") for e in body["events"]]
+
+    transport = httpx.ASGITransport(app=app, client=("198.51.100.7", 1234))
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        await c.post("/api/auth/guest", json={"role": "coordinator"})
+        got = [reasons((await c.post("/api/intake/simulate")).json()) for _ in range(4)]
+        assert all("This session's 3 Claude drafts are used up" not in r for r in got[:3])
+        assert got[3] == ["This session's 3 Claude drafts are used up"]
+        await c.post("/api/auth/guest", json={"role": "coordinator"})  # a new sign-in
+        assert reasons((await c.post("/api/intake/simulate")).json()) != got[3]
 
 
 async def test_guests_sharing_a_login_dont_lock_each_other_out(
