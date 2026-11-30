@@ -2,14 +2,14 @@
 
 Updated: 2026-11-25 (Angela: the public copy)
 Kind: proof of work (a role-play FDE exercise, synthetic data, three business days)
-Repo: `~/jhc/curation/fde-poc` · Remote: `jhcreative/fde-poc` (public since 2026-11-29, John's click). The story page waits: unlisted at johnhiemstra.com/fde-poc when it ships, `/work/fde-poc` redirecting there
+Repo: `~/jhc/curation/fde-poc` · Remote: `jhcreative/fde-poc` (public since 2026-11-29, John's click). The story page is live, unlisted, at johnhiemstra.com/fde-poc (2026-11-29), `/work/fde-poc` redirecting there; John reviews
 
 ## Live
 
-**https://kfs.apps.johnhiemstra.com**, images `c68cd43` (v0.2.0, `docs/releases/v0.2.0.md`), 2026-11-26: guest
-sign-in, one click per role; the data resets nightly at 07:00 UTC. `check-live.py`: 10 of 10
-(2026-11-29, after John's new Anthropic key reached `/srv/ofs/anthropic.env` and the backend was recreated).
-Rollback: snapshot `a56cdb32`, or images `ed7e009` (the release note).
+**https://kfs.apps.johnhiemstra.com**, images `4ea765b` (v0.2.1, `docs/releases/v0.2.1.md`), 2026-11-29: Claude
+drafts capped at 3 per sign-in, 12 per address a day, 40 an hour overall; past any, the rules draft, labelled. Guest
+sign-in, one click per role; the data resets nightly at 07:00 UTC. `check-live.py`: 10 of 10 after the swap.
+Rollback: snapshot `3173073d`, or images `c68cd43` (the release note).
 
 ## What this repo is
 
